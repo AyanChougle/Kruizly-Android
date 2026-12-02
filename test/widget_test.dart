@@ -490,5 +490,69 @@ void main() {
       expect(AppAssets.getFleetImage('BMW M5 Modified'), 'assets/fleet/BMW 520D.png');
       expect(AppAssets.getFleetImage('Toyota Urban Cruiser Taisor'), 'assets/fleet/Toyota Taisor.png');
     });
+
+    test('7. VehicleModel pattern-matching JSON parsing handles string and num types', () {
+      final parsed = VehicleModel.fromJson({
+        'id': '42',
+        'brand': 'Maruti Suzuki',
+        'model': 'WagonR',
+        'year': '2025',
+        'category': 'economy',
+        'price_day': '2400',
+        'price_hour': 100,
+        'seats': '5',
+        'available': 1,
+        'gallery': ['a.png', 'b.png'],
+      });
+      expect(parsed.id, 42);
+      expect(parsed.priceDay, 2400.0);
+      expect(parsed.priceHour, 100.0);
+      expect(parsed.isAvailable, true);
+      expect(parsed.categoryDisplay, 'Economy Hatchback');
+      expect(parsed.gallery, ['a.png', 'b.png']);
+    });
+
+    testWidgets('VehicleCard renders cleanly in Light Theme without overflow', (tester) async {
+      const cardVehicle = VehicleModel(
+        id: 88,
+        regNo: 'MH02AB1234',
+        brand: 'Hyundai',
+        model: 'Creta',
+        year: 2025,
+        category: 'suv',
+        transmission: 'Automatic',
+        fuel: 'Diesel',
+        seats: 5,
+        bags: 3,
+        priceDay: 4800.0,
+        priceHour: 200.0,
+        driverPrice: 1200.0,
+        securityDeposit: 3000.0,
+        freeKm: 250,
+        extraKm: 15.0,
+        location: 'Ghansoli Hub',
+        isAvailable: true,
+        status: 'available',
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: VehicleCard(
+                vehicle: cardVehicle,
+                onTap: () {},
+                onBookNow: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('Hyundai Creta'), findsOneWidget);
+      expect(find.text('₹200'), findsOneWidget);
+      expect(find.text('BOOK NOW'), findsOneWidget);
+    });
   });
 }

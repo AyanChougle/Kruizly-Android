@@ -26,7 +26,18 @@ final _profileNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'profileNav',
 );
 
-/// Snappy page transition for pushed screens
+/// Helper for safe in-app Back navigation across pushed or deep-linked routes
+extension AppNavigationX on BuildContext {
+  void popOrHome() {
+    if (canPop()) {
+      pop();
+    } else {
+      go('/home');
+    }
+  }
+}
+
+/// Smooth fluid slide & fade page transition
 CustomTransitionPage<void> _buildTransitionPage({
   required GoRouterState state,
   required Widget child,
@@ -34,22 +45,36 @@ CustomTransitionPage<void> _buildTransitionPage({
   return CustomTransitionPage<void>(
     key: state.pageKey,
     child: child,
-    transitionDuration: const Duration(milliseconds: 200),
-    reverseTransitionDuration: const Duration(milliseconds: 180),
+    transitionDuration: const Duration(milliseconds: 260),
+    reverseTransitionDuration: const Duration(milliseconds: 220),
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      final curved = CurvedAnimation(
+      final forwardCurved = CurvedAnimation(
         parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+      final secondaryCurved = CurvedAnimation(
+        parent: secondaryAnimation,
         curve: Curves.easeOutCubic,
         reverseCurve: Curves.easeInCubic,
       );
       return SlideTransition(
         position: Tween<Offset>(
-          begin: const Offset(0.08, 0),
-          end: Offset.zero,
-        ).animate(curved),
-        child: FadeTransition(
-          opacity: curved,
-          child: child,
+          begin: Offset.zero,
+          end: const Offset(-0.10, 0),
+        ).animate(secondaryCurved),
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0.30, 0),
+            end: Offset.zero,
+          ).animate(forwardCurved),
+          child: FadeTransition(
+            opacity: CurvedAnimation(
+              parent: animation,
+              curve: const Interval(0.0, 0.75, curve: Curves.easeOut),
+            ),
+            child: child,
+          ),
         ),
       );
     },

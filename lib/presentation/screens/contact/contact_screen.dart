@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../routes/app_router.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/glass_card.dart';
 
@@ -92,7 +93,17 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
       backgroundColor: context.themeBackground,
       appBar: AppBar(
         backgroundColor: context.themeBackground,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
+        leading: IconButton(
+          tooltip: 'Back',
+          icon: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 19,
+            color: context.themeTextPrimary,
+          ),
+          onPressed: () => context.popOrHome(),
+        ),
         title: Text(
           'Contact & Support',
           style: TextStyle(

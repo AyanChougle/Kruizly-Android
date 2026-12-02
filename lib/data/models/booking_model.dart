@@ -81,24 +81,24 @@ class BookingModel {
   String get invoiceNumber => 'INV-$bookingId';
 
   factory BookingModel.fromJson(Map<String, dynamic> json) {
-    DateTime parseDate(dynamic val) {
-      if (val == null) return DateTime.now();
-      try {
-        return DateTime.parse(val.toString());
-      } catch (_) {
-        return DateTime.now();
-      }
-    }
+    DateTime parseDate(dynamic val) => switch (val) {
+      final DateTime d => d,
+      final String s when s.isNotEmpty => DateTime.tryParse(s) ?? DateTime.now(),
+      _ => DateTime.now(),
+    };
 
-    double parseDouble(dynamic val, [double def = 0.0]) {
-      if (val is num) return val.toDouble();
-      return double.tryParse(val?.toString() ?? '''''') ?? def;
-    }
+    double parseDouble(dynamic val, [double def = 0.0]) => switch (val) {
+      final num n => n.toDouble(),
+      final String s => double.tryParse(s) ?? def,
+      _ => def,
+    };
 
-    int parseInt(dynamic val, [int def = 0]) {
-      if (val is int) return val;
-      return int.tryParse(val?.toString() ?? '''''') ?? def;
-    }
+    int parseInt(dynamic val, [int def = 0]) => switch (val) {
+      final int i => i,
+      final num n => n.toInt(),
+      final String s => int.tryParse(s) ?? def,
+      _ => def,
+    };
 
     return BookingModel(
       id: parseInt(json['''id''']),

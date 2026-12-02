@@ -83,14 +83,8 @@ class UpiQrSection extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.2),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: context.themeBorder),
             ),
             child: QrImageView(
               data: _upiPayload,
@@ -116,26 +110,26 @@ class UpiQrSection extends StatelessWidget {
                     Text(
                       'UPI ID',
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 11.5,
                         color: context.themeTextSecondary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     Text(
                       AppConfig.upiId,
-                      style: const TextStyle(
-                        fontSize: 13,
+                      style: TextStyle(
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.primaryLight,
+                        color: context.themePrimaryText,
                       ),
                     ),
                   ],
                 ),
                 IconButton(
                   tooltip: 'Copy UPI ID',
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.copy,
-                    color: AppColors.primaryLight,
+                    color: context.themePrimaryText,
                     size: 20,
                   ),
                   onPressed: () => _copyUpiId(context),

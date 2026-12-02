@@ -15,25 +15,28 @@ class TripsState {
     this.filter = 'all',
   });
 
-  List<BookingModel> get filteredBookings {
-    if (filter == 'all') return bookings;
-    if (filter == 'active') {
-      return bookings.where((b) =>
-          b.status.toLowerCase() == 'confirmed' ||
-          b.status.toLowerCase() == 'active' ||
-          b.status.toLowerCase() == 'pending_payment' ||
-          b.status.toLowerCase() == 'pending').toList();
-    }
-    if (filter == 'completed') {
-      return bookings.where((b) => b.status.toLowerCase() == 'completed').toList();
-    }
-    if (filter == 'cancelled') {
-      return bookings.where((b) =>
-          b.status.toLowerCase() == 'cancelled' ||
-          b.status.toLowerCase() == 'rejected').toList();
-    }
-    return bookings;
-  }
+  List<BookingModel> get filteredBookings => switch (filter) {
+    'active' => bookings
+        .where(
+          (b) => switch (b.status.toLowerCase()) {
+            'confirmed' || 'active' || 'pending_payment' || 'pending' => true,
+            _ => false,
+          },
+        )
+        .toList(),
+    'completed' => bookings
+        .where((b) => b.status.toLowerCase() == 'completed')
+        .toList(),
+    'cancelled' => bookings
+        .where(
+          (b) => switch (b.status.toLowerCase()) {
+            'cancelled' || 'rejected' => true,
+            _ => false,
+          },
+        )
+        .toList(),
+    _ => bookings,
+  };
 
   TripsState copyWith({
     bool? isLoading,

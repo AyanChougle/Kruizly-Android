@@ -12,6 +12,7 @@ class FleetFilterBar extends StatefulWidget {
   final Function(String transmission) onTransmissionChanged;
   final Function(String hub) onHubChanged;
   final Function(String sort) onSortChanged;
+  final VoidCallback? onReset;
 
   const FleetFilterBar({
     super.key,
@@ -25,20 +26,21 @@ class FleetFilterBar extends StatefulWidget {
     required this.onTransmissionChanged,
     required this.onHubChanged,
     required this.onSortChanged,
+    this.onReset,
   });
 
   static const List<String> categories = ['all', 'suv', 'luxury', 'mpv', 'sedan', 'economy'];
   static const List<String> transmissions = ['all', 'Automatic', 'Manual'];
   static const List<({String key, String label})> hubs = [
     (key: 'all', label: 'All Hubs'),
-    (key: 'ghansoli', label: 'Ghansoli Hub (Navi Mumbai)'),
-    (key: 'kandivali', label: 'Kandivali Hub (Mumbai)'),
+    (key: 'ghansoli', label: 'Ghansoli Hub'),
+    (key: 'kandivali', label: 'Kandivali Hub'),
   ];
   static const List<({String key, String label, IconData icon})> sortOptions = [
-    (key: 'recommended', label: 'Recommended', icon: Icons.auto_awesome_rounded),
-    (key: 'price_asc', label: 'Price: Low → High', icon: Icons.arrow_upward_rounded),
-    (key: 'price_desc', label: 'Price: High → Low', icon: Icons.arrow_downward_rounded),
-    (key: 'name', label: 'Name: A → Z', icon: Icons.sort_by_alpha_rounded),
+    (key: 'recommended', label: 'Recommended', icon: Icons.star_outline_rounded),
+    (key: 'price_asc', label: 'Price: Low to High', icon: Icons.arrow_upward_rounded),
+    (key: 'price_desc', label: 'Price: High to Low', icon: Icons.arrow_downward_rounded),
+    (key: 'name', label: 'Name: A to Z', icon: Icons.sort_by_alpha_rounded),
   ];
 
   @override
@@ -48,9 +50,17 @@ class FleetFilterBar extends StatefulWidget {
 class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _expandAnimation;
+  final TextEditingController _searchController = TextEditingController();
   bool _filtersExpanded = false;
 
   bool get isExpanded => _filtersExpanded;
+
+  bool get _hasActiveFilters =>
+      widget.searchQuery.isNotEmpty ||
+      widget.selectedCategory != 'all' ||
+      widget.selectedTransmission != 'all' ||
+      widget.selectedHub != 'all' ||
+      widget.sortBy != 'recommended';
 
   void closeFilters() {
     if (_filtersExpanded) {
@@ -59,12 +69,26 @@ class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProvide
     }
   }
 
+  void _handleReset() {
+    _searchController.clear();
+    if (widget.onReset != null) {
+      widget.onReset!();
+    } else {
+      widget.onSearchChanged('');
+      widget.onCategoryChanged('all');
+      widget.onTransmissionChanged('all');
+      widget.onHubChanged('all');
+      widget.onSortChanged('recommended');
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    _searchController.text = widget.searchQuery;
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 240),
       value: 0.0,
     );
     _expandAnimation = CurvedAnimation(
@@ -75,7 +99,16 @@ class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProvide
   }
 
   @override
+  void didUpdateWidget(covariant FleetFilterBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.searchQuery != _searchController.text && widget.searchQuery.isEmpty) {
+      _searchController.clear();
+    }
+  }
+
+  @override
   void dispose() {
+    _searchController.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -100,6 +133,7 @@ class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProvide
           children: [
             Expanded(
               child: TextField(
+                controller: _searchController,
                 onChanged: widget.onSearchChanged,
                 style: TextStyle(
                   color: isDark ? AppColors.textPrimary : AppColors.lightTextPrimary,
@@ -109,68 +143,97 @@ class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProvide
                   hintText: 'Search fleet...',
                   hintStyle: TextStyle(
                     color: isDark ? AppColors.textMuted : AppColors.lightTextMuted,
-                    fontSize: 13,
+                    fontSize: 13.5,
                   ),
                   prefixIcon: Icon(
                     Icons.search_rounded,
                     color: isDark ? AppColors.textSecondary : AppColors.lightTextSecondary,
                     size: 20,
                   ),
+                  suffixIcon: widget.searchQuery.isNotEmpty
+                      ? IconButton(
+                          icon: Icon(
+                            Icons.clear_rounded,
+                            size: 18,
+                            color: isDark
+                                ? AppColors.textSecondary
+                                : AppColors.lightTextSecondary,
+                          ),
+                          onPressed: () {
+                            _searchController.clear();
+                            widget.onSearchChanged('');
+                          },
+                        )
+                      : null,
                   filled: true,
-                  fillColor: isDark ? AppColors.surfaceElevated : AppColors.lightSurfaceElevated,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  fillColor: isDark ? AppColors.surfaceElevated : Colors.white,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(color: isDark ? AppColors.border : AppColors.lightBorder),
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(color: isDark ? AppColors.border : AppColors.lightBorder),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: AppColors.primary),
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(
+                      color: isDark ? AppColors.primaryLight : AppColors.primary,
+                      width: 1.4,
+                    ),
                   ),
                 ),
               ),
             ),
             const SizedBox(width: 10),
-            // Filter toggle button
             GestureDetector(
               onTap: _toggleFilters,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 280),
-                curve: Curves.easeOutCubic,
-                padding: const EdgeInsets.all(11),
+              child: Container(
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: _filtersExpanded
-                      ? AppColors.primary.withValues(alpha: 0.18)
-                      : (isDark ? AppColors.surfaceElevated : AppColors.lightSurfaceElevated),
-                  borderRadius: BorderRadius.circular(14),
+                      ? AppColors.primary.withValues(alpha: 0.14)
+                      : (isDark ? AppColors.surfaceElevated : Colors.white),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: _filtersExpanded
                         ? AppColors.primary
                         : (isDark ? AppColors.border : AppColors.lightBorder),
                   ),
                 ),
-                child: AnimatedRotation(
-                  turns: _filtersExpanded ? 0.5 : 0,
-                  duration: const Duration(milliseconds: 280),
-                  child: Icon(
-                    Icons.tune_rounded,
-                    size: 20,
-                    color: _filtersExpanded
-                        ? AppColors.primary
-                        : (isDark ? AppColors.textSecondary : AppColors.lightTextSecondary),
-                  ),
+                child: Icon(
+                  Icons.tune_rounded,
+                  size: 20,
+                  color: _filtersExpanded
+                      ? (isDark ? AppColors.primaryLight : AppColors.primaryDark)
+                      : (isDark ? AppColors.textSecondary : AppColors.lightTextSecondary),
                 ),
               ),
             ),
+            if (_hasActiveFilters) ...[
+              const SizedBox(width: 8),
+              TextButton(
+                onPressed: _handleReset,
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                  minimumSize: const Size(0, 40),
+                ),
+                child: Text(
+                  'Reset',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? AppColors.primaryLight : AppColors.primaryDark,
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
         const SizedBox(height: 10),
 
-        // PERMANENTLY VISIBLE HUB SELECTOR PILLS
+        // Hub Quick Selector
         SizedBox(
           height: 36,
           child: ListView(
@@ -179,9 +242,9 @@ class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProvide
               final isActive = widget.selectedHub.toLowerCase() == hub.key.toLowerCase();
               return Padding(
                 padding: const EdgeInsets.only(right: 8),
-                child: _AnimatedPill(
+                child: _FilterChipItem(
                   label: hub.label,
-                  icon: Icons.location_on_rounded,
+                  icon: Icons.location_on_outlined,
                   isSelected: isActive,
                   isDark: isDark,
                   onTap: () => widget.onHubChanged(hub.key),
@@ -191,7 +254,7 @@ class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProvide
           ),
         ),
 
-        // Animated expandable filters section
+        // Expandable filters
         SizeTransition(
           sizeFactor: _expandAnimation,
           alignment: Alignment.topCenter,
@@ -202,8 +265,7 @@ class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProvide
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Sort Row
-                  _SectionLabel(label: 'SORT BY', isDark: isDark),
+                  _SectionLabel(label: 'Sort by', isDark: isDark),
                   const SizedBox(height: 6),
                   SizedBox(
                     height: 36,
@@ -213,7 +275,7 @@ class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProvide
                         final isActive = widget.sortBy == opt.key;
                         return Padding(
                           padding: const EdgeInsets.only(right: 8),
-                          child: _AnimatedPill(
+                          child: _FilterChipItem(
                             label: opt.label,
                             icon: opt.icon,
                             isSelected: isActive,
@@ -229,8 +291,7 @@ class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProvide
                   ),
                   const SizedBox(height: 12),
 
-                  // Category Row
-                  _SectionLabel(label: 'CATEGORY', isDark: isDark),
+                  _SectionLabel(label: 'Category', isDark: isDark),
                   const SizedBox(height: 6),
                   SizedBox(
                     height: 36,
@@ -240,7 +301,7 @@ class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProvide
                         final isActive = widget.selectedCategory.toLowerCase() == cat.toLowerCase();
                         return Padding(
                           padding: const EdgeInsets.only(right: 8),
-                          child: _AnimatedPill(
+                          child: _FilterChipItem(
                             label: cat == 'all' ? 'All Types' : cat.toUpperCase(),
                             isSelected: isActive,
                             isDark: isDark,
@@ -255,8 +316,7 @@ class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProvide
                   ),
                   const SizedBox(height: 12),
 
-                  // Transmission Row
-                  _SectionLabel(label: 'TRANSMISSION', isDark: isDark),
+                  _SectionLabel(label: 'Transmission', isDark: isDark),
                   const SizedBox(height: 6),
                   SizedBox(
                     height: 36,
@@ -266,39 +326,12 @@ class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProvide
                         final isActive = widget.selectedTransmission.toLowerCase() == tr.toLowerCase();
                         return Padding(
                           padding: const EdgeInsets.only(right: 8),
-                          child: _AnimatedPill(
-                            label: tr == 'all' ? 'All Trans.' : tr,
+                          child: _FilterChipItem(
+                            label: tr == 'all' ? 'All' : tr,
                             isSelected: isActive,
                             isDark: isDark,
                             onTap: () {
                               widget.onTransmissionChanged(tr);
-                              if (_filtersExpanded) _toggleFilters();
-                            },
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-
-                  // Hub Location Row
-                  _SectionLabel(label: 'OPERATIONAL HUB', isDark: isDark),
-                  const SizedBox(height: 6),
-                  SizedBox(
-                    height: 36,
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
-                      children: FleetFilterBar.hubs.map((hub) {
-                        final isActive = widget.selectedHub.toLowerCase() == hub.key.toLowerCase();
-                        return Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: _AnimatedPill(
-                            label: hub.label,
-                            icon: Icons.location_on_rounded,
-                            isSelected: isActive,
-                            isDark: isDark,
-                            onTap: () {
-                              widget.onHubChanged(hub.key);
                               if (_filtersExpanded) _toggleFilters();
                             },
                           ),
@@ -316,15 +349,14 @@ class FleetFilterBarState extends State<FleetFilterBar> with SingleTickerProvide
   }
 }
 
-/// Animated filter/sort pill with scale + color transitions
-class _AnimatedPill extends StatelessWidget {
+class _FilterChipItem extends StatelessWidget {
   final String label;
   final IconData? icon;
   final bool isSelected;
   final bool isDark;
   final VoidCallback onTap;
 
-  const _AnimatedPill({
+  const _FilterChipItem({
     required this.label,
     this.icon,
     required this.isSelected,
@@ -336,60 +368,44 @@ class _AnimatedPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: AnimatedScale(
-        scale: isSelected ? 1.05 : 1.0,
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOutBack,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 240),
-          curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-          decoration: BoxDecoration(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? AppColors.primary
+              : (isDark ? AppColors.surfaceElevated : Colors.white),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
             color: isSelected
                 ? AppColors.primary
-                : (isDark ? AppColors.surfaceElevated : AppColors.lightSurfaceElevated),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: isSelected
-                  ? AppColors.primary
-                  : (isDark ? AppColors.border : AppColors.lightBorder),
-              width: isSelected ? 1.5 : 1.0,
-            ),
-            boxShadow: isSelected
-                ? [
-                    BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.3),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
-                    ),
-                  ]
-                : [],
+                : (isDark ? AppColors.border : AppColors.lightBorder),
+            width: 1,
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon(
-                  icon,
-                  size: 14,
-                  color: isSelected
-                      ? Colors.white
-                      : (isDark ? AppColors.textSecondary : AppColors.lightTextSecondary),
-                ),
-                const SizedBox(width: 5),
-              ],
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  color: isSelected
-                      ? Colors.white
-                      : (isDark ? AppColors.textSecondary : AppColors.lightTextSecondary),
-                ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon != null) ...[
+              Icon(
+                icon,
+                size: 14,
+                color: isSelected
+                    ? Colors.white
+                    : (isDark ? AppColors.textSecondary : AppColors.lightTextSecondary),
               ),
+              const SizedBox(width: 5),
             ],
-          ),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                color: isSelected
+                    ? Colors.white
+                    : (isDark ? AppColors.textPrimary : AppColors.lightTextPrimary),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -407,10 +423,9 @@ class _SectionLabel extends StatelessWidget {
     return Text(
       label,
       style: TextStyle(
-        fontSize: 10,
-        fontWeight: FontWeight.w800,
-        letterSpacing: 1.0,
-        color: isDark ? AppColors.textMuted : AppColors.lightTextMuted,
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+        color: isDark ? AppColors.textSecondary : AppColors.lightTextSecondary,
       ),
     );
   }

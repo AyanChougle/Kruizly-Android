@@ -79,26 +79,54 @@ class _MainShellState extends ConsumerState<MainShell>
     }
   }
 
+  int _previousIndex = 0;
+
   @override
   Widget build(BuildContext context) {
     final currentIndex = widget.navigationShell.currentIndex;
     final themeMode = ref.watch(themeModeProvider);
     final isDark = themeMode == ThemeMode.dark;
+    final slideDir = currentIndex >= _previousIndex ? 1.0 : -1.0;
 
-    return Scaffold(
-      backgroundColor: isDark ? AppColors.background : AppColors.lightBackground,
-      body: widget.navigationShell,
-      bottomNavigationBar: _BottomNavBar(
-        currentIndex: currentIndex,
-        isDark: isDark,
-        onTap: (index) {
-          HapticFeedback.selectionClick();
-          widget.navigationShell.goBranch(
-            index,
-            initialLocation: index == widget.navigationShell.currentIndex,
-          );
-          _refreshActiveTab(index);
-        },
+    return PopScope(
+      canPop: currentIndex == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && currentIndex != 0) {
+          _previousIndex = currentIndex;
+          widget.navigationShell.goBranch(0);
+        }
+      },
+      child: Scaffold(
+        backgroundColor: isDark ? AppColors.background : AppColors.lightBackground,
+        body: TweenAnimationBuilder<double>(
+          key: ValueKey<int>(currentIndex),
+          tween: Tween<double>(begin: 0.0, end: 1.0),
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeOutCubic,
+          builder: (context, value, child) {
+            return Opacity(
+              opacity: 0.75 + (0.25 * value),
+              child: Transform.translate(
+                offset: Offset((1.0 - value) * 14.0 * slideDir, 0),
+                child: child,
+              ),
+            );
+          },
+          child: widget.navigationShell,
+        ),
+        bottomNavigationBar: _BottomNavBar(
+          currentIndex: currentIndex,
+          isDark: isDark,
+          onTap: (index) {
+            HapticFeedback.selectionClick();
+            _previousIndex = currentIndex;
+            widget.navigationShell.goBranch(
+              index,
+              initialLocation: index == widget.navigationShell.currentIndex,
+            );
+            _refreshActiveTab(index);
+          },
+        ),
       ),
     );
   }

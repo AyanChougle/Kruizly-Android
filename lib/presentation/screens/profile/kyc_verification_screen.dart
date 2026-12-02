@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../routes/app_router.dart';
 import '../../state/auth_provider.dart';
 import '../../state/profile_provider.dart';
 import '../../widgets/custom_button.dart';
@@ -133,11 +134,13 @@ class _KycVerificationScreenState extends ConsumerState<KycVerificationScreen> {
     return Scaffold(
       backgroundColor: context.themeBackground,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: context.themeBackground,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new, color: context.themeTextPrimary, size: 20),
-          onPressed: () => context.pop(),
+          tooltip: 'Back',
+          icon: Icon(Icons.arrow_back_ios_new_rounded, color: context.themeTextPrimary, size: 19),
+          onPressed: () => context.popOrHome(),
         ),
         title: Text('KYC Verification', style: TextStyle(fontWeight: FontWeight.w700, color: context.themeTextPrimary)),
       ),

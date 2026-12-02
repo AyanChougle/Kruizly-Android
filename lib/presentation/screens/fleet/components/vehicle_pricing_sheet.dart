@@ -30,15 +30,6 @@ class VehiclePricingSheet extends ConsumerWidget {
             width: 1,
           ),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: isDark
-                ? Colors.black.withValues(alpha: 0.5)
-                : Colors.black.withValues(alpha: 0.06),
-            blurRadius: 16,
-            offset: const Offset(0, -4),
-          ),
-        ],
       ),
       child: SafeArea(
         child: Row(
@@ -52,9 +43,9 @@ class VehiclePricingSheet extends ConsumerWidget {
                   text: TextSpan(
                     text: '₹${vehicle.priceDay.toInt()} ',
                     style: TextStyle(
-                      fontSize: 22,
+                      fontSize: 21,
                       fontWeight: FontWeight.w800,
-                      color: isDark ? AppColors.primary : AppColors.primary,
+                      color: isDark ? AppColors.primaryLight : AppColors.primaryDark,
                     ),
                     children: [
                       TextSpan(
@@ -72,11 +63,11 @@ class VehiclePricingSheet extends ConsumerWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '₹${vehicle.securityDeposit.toInt()} deposit (refundable)',
+                  '₹${vehicle.securityDeposit.toInt()} refundable deposit',
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     color: isDark
-                        ? AppColors.textMuted
+                        ? AppColors.textSecondary
                         : AppColors.lightTextSecondary,
                   ),
                 ),

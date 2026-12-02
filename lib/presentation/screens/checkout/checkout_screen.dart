@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/booking_model.dart';
+import '../../routes/app_router.dart';
 import '../../state/app_providers.dart';
 import '../../state/booking_provider.dart';
 import '../../state/trips_provider.dart';
@@ -161,15 +162,17 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     return Scaffold(
       backgroundColor: context.themeBackground,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: context.themeBackground,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
+          tooltip: 'Back',
           icon: Icon(
-            Icons.arrow_back_ios_new,
+            Icons.arrow_back_ios_new_rounded,
             color: context.themeTextPrimary,
-            size: 20,
+            size: 19,
           ),
-          onPressed: () => context.pop(),
+          onPressed: () => context.popOrHome(),
         ),
         title: Text(
           'Secure Checkout',
@@ -179,6 +182,17 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
             color: context.themeTextPrimary,
           ),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Home',
+            icon: Icon(
+              Icons.home_outlined,
+              color: context.themeTextSecondary,
+              size: 22,
+            ),
+            onPressed: () => context.go('/home'),
+          ),
+        ],
       ),
       body: bookingAsync.when(
         loading: () => const Center(
@@ -239,12 +253,11 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'BOOKING #${widget.bookingId}',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1,
-                        color: AppColors.primaryLight,
+                      'Booking #${widget.bookingId}',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: context.themePrimaryText,
                       ),
                     ),
                     StatusBadge(status: booking?.status ?? 'pending_payment'),
@@ -381,13 +394,12 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'PAYABLE TODAY',
+                          Text(
+                            'Payable Today',
                             style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1,
-                              color: AppColors.primaryLight,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: context.themePrimaryText,
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -396,7 +408,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                                 ? 'Advance Token Deposit'
                                 : 'Full Payment',
                             style: TextStyle(
-                              fontSize: 12,
+                              fontSize: 12.5,
                               color: context.themeTextSecondary,
                             ),
                           ),
@@ -404,10 +416,10 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                       ),
                       Text(
                         '₹${payableAmount.toInt()}',
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w900,
-                          color: AppColors.primaryLight,
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          color: context.themePrimaryText,
                         ),
                       ),
                     ],
@@ -678,8 +690,8 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
               ),
               const SizedBox(width: 6),
               Text(
-                '256-Bit SSL Encrypted • Secure Kruzly Checkout',
-                style: TextStyle(fontSize: 11, color: context.themeTextMuted),
+                'Secured via Kruzly Checkout',
+                style: TextStyle(fontSize: 12, color: context.themeTextMuted),
               ),
             ],
           ),

@@ -135,6 +135,35 @@ class AppAssets {
     'mahindra 7xo': 'assets/fleet/Mahindra 7XO.png',
   };
 
+  static const List<(String keyword, List<String> assets)> _keywordAssetTable = [
+    ('thar roxx', ['assets/fleet/Mahindra Thar Roxx.png', 'assets/fleet/thar roxx.png', 'assets/fleet/Thar Roxx.jpg']),
+    ('roxx', ['assets/fleet/Mahindra Thar Roxx.png', 'assets/fleet/thar roxx.png', 'assets/fleet/Thar Roxx.jpg']),
+    ('thar', ['assets/fleet/Mahindra Thar.png']),
+    ('ertiga', ['assets/fleet/Maruti Suzuki Ertiga.png']),
+    ('fronx', ['assets/fleet/Maruti Suzuki Fronx.png']),
+    ('baleno', ['assets/fleet/Maruti Suzuki Baleno.png']),
+    ('glanza', ['assets/fleet/Toyota Glanza.png']),
+    ('innova', ['assets/fleet/Toyota Innova Crysta.png']),
+    ('taisor', ['assets/fleet/Toyota Taisor.png']),
+    ('safari', ['assets/fleet/Tata Safari.png']),
+    ('7xo', ['assets/fleet/Mahindra 7XO.png']),
+    ('punch', ['assets/fleet/Tata Punch.png']),
+    ('nexon', ['assets/fleet/Tata Nexon.png']),
+    ('altroz', ['assets/fleet/Tata Altroz.png']),
+    ('tigor', ['assets/fleet/Tigor.jpg']),
+    ('seltos', ['assets/fleet/Seltos.png']),
+    ('hector', ['assets/fleet/MG Hector.png', 'assets/fleet/MG hector.jpg']),
+    ('swift', ['assets/fleet/Maruti Suzuki Swift.png']),
+    ('dzire', ['assets/fleet/Maruti Suzuki Dzire.png']),
+    ('wagonr', ['assets/fleet/Maruti Suzuki WagonR.png']),
+    ('xuv700', ['assets/fleet/Mahindra XUV700.png']),
+    ('xuv500', ['assets/fleet/Mahindra XUV500.png']),
+    ('scorpio', ['assets/fleet/Mahindra Scorpio N.png']),
+    ('bmw', ['assets/fleet/BMW 520D.png', 'assets/fleet/BMW.png']),
+    ('520d', ['assets/fleet/BMW 520D.png', 'assets/fleet/BMW.png']),
+    ('m5', ['assets/fleet/BMW 520D.png', 'assets/fleet/BMW.png']),
+  ];
+
   static List<String> getCarImageCandidates(String brand, String model, [String? serverPath]) {
     final b = brand.trim();
     final m = model.trim();
@@ -144,85 +173,24 @@ class AppAssets {
     final candidates = <String>[];
 
     // 0. Keyword-based authoritative matching
-    if (combinedKey.contains('thar roxx') || modelKey.contains('thar roxx') || combinedKey.contains('roxx')) {
-      candidates.add('assets/fleet/Mahindra Thar Roxx.png');
-      candidates.add('assets/fleet/thar roxx.png');
-      candidates.add('assets/fleet/Thar Roxx.jpg');
-    } else if (combinedKey.contains('thar') || modelKey.contains('thar')) {
-      candidates.add('assets/fleet/Mahindra Thar.png');
+    for (final (keyword, assets) in _keywordAssetTable) {
+      if (combinedKey.contains(keyword) || modelKey.contains(keyword)) {
+        candidates.addAll(assets);
+        break;
+      }
     }
 
-    if (combinedKey.contains('ertiga') || modelKey.contains('ertiga')) {
-      candidates.add('assets/fleet/Maruti Suzuki Ertiga.png');
-    }
-    if (combinedKey.contains('fronx') || modelKey.contains('fronx')) {
-      candidates.add('assets/fleet/Maruti Suzuki Fronx.png');
-    }
-    if (combinedKey.contains('baleno') || modelKey.contains('baleno')) {
-      candidates.add('assets/fleet/Maruti Suzuki Baleno.png');
-    }
-    if (combinedKey.contains('glanza') || modelKey.contains('glanza')) {
-      candidates.add('assets/fleet/Toyota Glanza.png');
-    }
-    if (combinedKey.contains('innova') || modelKey.contains('innova')) {
-      candidates.add('assets/fleet/Toyota Innova Crysta.png');
-    }
-    if (combinedKey.contains('taisor') || modelKey.contains('taisor')) {
-      candidates.add('assets/fleet/Toyota Taisor.png');
-    }
-    if (combinedKey.contains('safari') || modelKey.contains('safari')) {
-      candidates.add('assets/fleet/Tata Safari.png');
-    }
-    if (combinedKey.contains('7xo') || modelKey.contains('7xo')) {
-      candidates.add('assets/fleet/Mahindra 7XO.png');
-    }
-    if (combinedKey.contains('punch') || modelKey.contains('punch')) {
-      candidates.add('assets/fleet/Tata Punch.png');
-    }
-    if (combinedKey.contains('nexon') || modelKey.contains('nexon')) {
-      candidates.add('assets/fleet/Tata Nexon.png');
-    }
-    if (combinedKey.contains('altroz') || modelKey.contains('altroz')) {
-      candidates.add('assets/fleet/Tata Altroz.png');
-    }
-    if (combinedKey.contains('tigor') || modelKey.contains('tigor')) {
-      candidates.add('assets/fleet/Tigor.jpg');
-    }
-    if (combinedKey.contains('seltos') || modelKey.contains('seltos')) {
-      candidates.add('assets/fleet/Seltos.png');
-    }
-    if (combinedKey.contains('hector') || modelKey.contains('hector')) {
-      candidates.add('assets/fleet/MG Hector.png');
-      candidates.add('assets/fleet/MG hector.jpg');
-    }
-    if (combinedKey.contains('swift') || modelKey.contains('swift')) {
-      candidates.add('assets/fleet/Maruti Suzuki Swift.png');
-    }
-    if (combinedKey.contains('dzire') || modelKey.contains('dzire')) {
-      candidates.add('assets/fleet/Maruti Suzuki Dzire.png');
-    }
-    if (combinedKey.contains('wagonr') || modelKey.contains('wagonr')) {
-      candidates.add('assets/fleet/Maruti Suzuki WagonR.png');
-    }
-    if (combinedKey.contains('xuv700') || modelKey.contains('xuv700')) {
-      candidates.add('assets/fleet/Mahindra XUV700.png');
-    }
-    if (combinedKey.contains('scorpio') || modelKey.contains('scorpio')) {
-      candidates.add('assets/fleet/Mahindra Scorpio N.png');
-    }
-    if (combinedKey.contains('bmw') || modelKey.contains('bmw') || modelKey.contains('520d') || modelKey.contains('m5')) {
-      candidates.add('assets/fleet/BMW 520D.png');
-      candidates.add('assets/fleet/BMW.png');
-    }
-
-    // 1. Direct server path if provided and points to local assets
+    // 1. Local asset path validation via list segment destructuring
     if (serverPath != null && serverPath.isNotEmpty) {
       final clean = serverPath.trim();
-      if (clean.startsWith('assets/')) {
+      if (clean.split('/') case ['assets', ...final rest] when rest.isNotEmpty) {
         candidates.add(clean);
-        // Also check with .png / .jpg swapped
-        if (clean.endsWith('.png')) candidates.add(clean.replaceAll('.png', '.jpg'));
-        if (clean.endsWith('.jpg')) candidates.add(clean.replaceAll('.jpg', '.png'));
+        switch (clean.split('.').lastOrNull?.toLowerCase()) {
+          case 'png':
+            candidates.add('${clean.substring(0, clean.length - 4)}.jpg');
+          case 'jpg':
+            candidates.add('${clean.substring(0, clean.length - 4)}.png');
+        }
       }
     }
 

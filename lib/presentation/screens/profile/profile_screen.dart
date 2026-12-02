@@ -208,6 +208,17 @@ class ProfileScreen extends ConsumerWidget {
           backgroundColor: context.themeBackground,
           surfaceTintColor: Colors.transparent,
           elevation: 0,
+          leading: IconButton(
+            tooltip: 'Back to Home',
+            icon: Icon(
+              Icons.arrow_back_ios_new_rounded,
+              size: 19,
+              color: isDark
+                  ? AppColors.textPrimary
+                  : AppColors.lightTextPrimary,
+            ),
+            onPressed: () => context.go('/home'),
+          ),
           title: Text(
             'Account',
             style: TextStyle(
@@ -328,6 +339,15 @@ class ProfileScreen extends ConsumerWidget {
         backgroundColor: context.themeBackground,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
+        leading: IconButton(
+          tooltip: 'Back to Home',
+          icon: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 19,
+            color: isDark ? AppColors.textPrimary : AppColors.lightTextPrimary,
+          ),
+          onPressed: () => context.go('/home'),
+        ),
         title: Text(
           'My Account',
           style: TextStyle(

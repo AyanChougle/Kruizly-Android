@@ -111,11 +111,11 @@ class TripCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('PICKUP', style: TextStyle(fontSize: 10, color: context.themeTextMuted, fontWeight: FontWeight.w700)),
+                    Text('PICKUP', style: TextStyle(fontSize: 11, color: context.themeTextMuted, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 2),
                     Text(
                       dateFormat.format(booking.pickupDate),
-                      style: TextStyle(fontSize: 12, color: context.themeTextPrimary, fontWeight: FontWeight.w500),
+                      style: TextStyle(fontSize: 12.5, color: context.themeTextPrimary, fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),
@@ -126,11 +126,11 @@ class TripCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text('DROP-OFF', style: TextStyle(fontSize: 10, color: context.themeTextMuted, fontWeight: FontWeight.w700)),
+                    Text('DROP-OFF', style: TextStyle(fontSize: 11, color: context.themeTextMuted, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 2),
                     Text(
                       dateFormat.format(booking.dropDate),
-                      style: TextStyle(fontSize: 12, color: context.themeTextPrimary, fontWeight: FontWeight.w500),
+                      style: TextStyle(fontSize: 12.5, color: context.themeTextPrimary, fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),

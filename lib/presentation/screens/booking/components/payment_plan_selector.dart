@@ -126,7 +126,7 @@ class PaymentPlanSelector extends StatelessWidget {
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: isSelected
-                              ? AppColors.primaryLight
+                              ? context.themePrimaryText
                               : context.themeTextPrimary,
                         ),
                       ),

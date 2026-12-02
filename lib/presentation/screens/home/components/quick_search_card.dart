@@ -335,8 +335,8 @@ class _QuickSearchCardState extends State<QuickSearchCard> {
               icon,
               size: 18,
               color: isSelected
-                  ? AppColors.primaryLight
-                  : (isDark ? Colors.white60 : Colors.black54),
+                  ? (isDark ? AppColors.primaryLight : AppColors.primaryDark)
+                  : (isDark ? AppColors.textSecondary : AppColors.lightTextSecondary),
             ),
             const SizedBox(width: 7),
             Expanded(
@@ -347,18 +347,18 @@ class _QuickSearchCardState extends State<QuickSearchCard> {
                   Text(
                     label,
                     style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
                       color: isSelected
-                          ? (isDark ? Colors.white : AppColors.primary)
-                          : (isDark ? Colors.white70 : Colors.black87),
+                          ? (isDark ? AppColors.textPrimary : AppColors.primaryDark)
+                          : (isDark ? AppColors.textPrimary : AppColors.lightTextPrimary),
                     ),
                   ),
                   Text(
                     subtitle,
                     style: TextStyle(
-                      fontSize: 9.5,
-                      color: isDark ? Colors.white54 : Colors.black45,
+                      fontSize: 11,
+                      color: isDark ? AppColors.textMuted : AppColors.lightTextMuted,
                     ),
                   ),
                 ],
@@ -384,10 +384,10 @@ class _QuickSearchCardState extends State<QuickSearchCard> {
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
         decoration: BoxDecoration(
           color: isDark ? AppColors.surfaceElevated : AppColors.lightSurfaceElevated,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isDark ? AppColors.border : AppColors.lightBorder,
           ),
@@ -397,15 +397,19 @@ class _QuickSearchCardState extends State<QuickSearchCard> {
           children: [
             Row(
               children: [
-                Icon(icon, size: 12, color: AppColors.primaryLight),
-                const SizedBox(width: 4),
+                Icon(
+                  icon,
+                  size: 13,
+                  color: isDark ? AppColors.primaryLight : AppColors.primaryDark,
+                ),
+                const SizedBox(width: 5),
                 Text(
                   title,
-                  style: const TextStyle(
-                    fontSize: 9.5,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.primaryLight,
-                    letterSpacing: 0.6,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? AppColors.primaryLight : AppColors.primaryDark,
+                    letterSpacing: 0.4,
                   ),
                 ),
               ],
@@ -414,17 +418,17 @@ class _QuickSearchCardState extends State<QuickSearchCard> {
             Text(
               dayFormat.format(date),
               style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w800,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
                 color: isDark ? AppColors.textPrimary : AppColors.lightTextPrimary,
               ),
             ),
             Text(
               timeFormat.format(date),
               style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                color: isDark ? Colors.white60 : Colors.black54,
+                fontSize: 11.5,
+                fontWeight: FontWeight.w500,
+                color: isDark ? AppColors.textSecondary : AppColors.lightTextSecondary,
               ),
             ),
           ],

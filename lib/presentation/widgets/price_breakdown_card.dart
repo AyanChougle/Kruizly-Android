@@ -47,9 +47,9 @@ class PriceBreakdownCard extends StatelessWidget {
                 ),
                 child: Text(
                   breakdown.formattedDuration,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.primaryLight,
+                    color: context.themePrimaryText,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

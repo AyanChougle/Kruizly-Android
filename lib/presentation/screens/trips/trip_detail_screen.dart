@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/booking_notification_helper.dart';
+import '../../routes/app_router.dart';
 import '../../state/trips_provider.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/glass_card.dart';
@@ -23,16 +25,25 @@ class TripDetailScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: context.themeBackground,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: context.themeBackground,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new, color: context.themeTextPrimary, size: 20),
-          onPressed: () => context.pop(),
+          tooltip: 'Back',
+          icon: Icon(Icons.arrow_back_ios_new_rounded, color: context.themeTextPrimary, size: 19),
+          onPressed: () => context.popOrHome(),
         ),
         title: Text(
           'Booking #$bookingId',
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: context.themeTextPrimary),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Home',
+            icon: Icon(Icons.home_outlined, color: context.themeTextSecondary, size: 22),
+            onPressed: () => context.go('/home'),
+          ),
+        ],
       ),
       body: detailAsync.when(
         loading: () => const Center(child: CircularProgressIndicator(color: AppColors.primary)),
@@ -79,28 +90,60 @@ class TripDetailScreen extends ConsumerWidget {
                         children: [
                           Text(
                             '#${booking.bookingId}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.primaryLight,
+                              color: context.themePrimaryText,
                             ),
                           ),
                           StatusBadge(status: booking.status),
                         ],
                       ),
                       const SizedBox(height: 12),
-                      Text(
-                        booking.vehicleName,
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w800,
-                          color: context.themeTextPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Category: ${booking.vehicleCategory.toUpperCase()} • Reg: ${booking.vehicleReg}',
-                        style: TextStyle(fontSize: 13, color: context.themeTextSecondary),
+                      Row(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: Container(
+                              width: 108,
+                              height: 57,
+                              color: const Color(0xFFEDEFF3),
+                              child: Image.asset(
+                                AppAssets.getFleetImage(booking.vehicleName),
+                                width: 108,
+                                height: 57,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, _, _) => Image.asset(
+                                  AppAssets.carPlaceholder,
+                                  width: 108,
+                                  height: 57,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  booking.vehicleName,
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w700,
+                                    color: context.themeTextPrimary,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  '${booking.vehicleCategory.toUpperCase()} • ${booking.vehicleReg}',
+                                  style: TextStyle(fontSize: 12.5, color: context.themeTextSecondary),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 14),

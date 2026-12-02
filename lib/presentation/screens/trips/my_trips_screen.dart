@@ -28,6 +28,15 @@ class MyTripsScreen extends ConsumerWidget {
           backgroundColor: context.themeBackground,
           surfaceTintColor: Colors.transparent,
           elevation: 0,
+          leading: IconButton(
+            tooltip: 'Back to Home',
+            icon: Icon(
+              Icons.arrow_back_ios_new_rounded,
+              size: 19,
+              color: context.themeTextPrimary,
+            ),
+            onPressed: () => context.go('/home'),
+          ),
           title: Text(
             'My Trips',
             style: TextStyle(
@@ -99,10 +108,19 @@ class MyTripsScreen extends ConsumerWidget {
         backgroundColor: context.themeBackground,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
+        leading: IconButton(
+          tooltip: 'Back to Home',
+          icon: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 19,
+            color: context.themeTextPrimary,
+          ),
+          onPressed: () => context.go('/home'),
+        ),
         title: Text(
           'My Trips',
           style: TextStyle(
-            fontSize: 20,
+            fontSize: 19,
             fontWeight: FontWeight.w700,
             color: context.themeTextPrimary,
           ),

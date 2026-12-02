@@ -31,10 +31,19 @@ class _FleetCatalogScreenState extends ConsumerState<FleetCatalogScreen> {
         backgroundColor: isDark ? AppColors.background : AppColors.lightBackground,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
+        leading: IconButton(
+          tooltip: 'Back to Home',
+          icon: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 19,
+            color: isDark ? AppColors.textPrimary : AppColors.lightTextPrimary,
+          ),
+          onPressed: () => context.go('/home'),
+        ),
         title: Text(
           'Our Fleet',
           style: TextStyle(
-            fontSize: 20,
+            fontSize: 19,
             fontWeight: FontWeight.w700,
             color: isDark ? AppColors.textPrimary : AppColors.lightTextPrimary,
           ),
@@ -72,6 +81,7 @@ class _FleetCatalogScreenState extends ConsumerState<FleetCatalogScreen> {
                     onTransmissionChanged: fleetNotifier.setTransmission,
                     onHubChanged: fleetNotifier.setHub,
                     onSortChanged: fleetNotifier.setSortBy,
+                    onReset: fleetNotifier.resetFilters,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -115,15 +125,13 @@ class _FleetCatalogScreenState extends ConsumerState<FleetCatalogScreen> {
                           ),
                           const SizedBox(height: 16),
                           TextButton(
-                            onPressed: () {
-                              fleetNotifier.setCategory('all');
-                              fleetNotifier.setTransmission('all');
-                              fleetNotifier.setSearchQuery('');
-                            },
-                            child: const Text(
-                              'Clear All Filters',
+                            onPressed: fleetNotifier.resetFilters,
+                            child: Text(
+                              'Reset Filters',
                               style: TextStyle(
-                                color: AppColors.primary,
+                                color: isDark
+                                    ? AppColors.primaryLight
+                                    : AppColors.primaryDark,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -136,7 +144,7 @@ class _FleetCatalogScreenState extends ConsumerState<FleetCatalogScreen> {
                         final isTablet = constraints.maxWidth >= 600;
                         if (isTablet) {
                           final colWidth = (constraints.maxWidth - 32 - 14) / 2;
-                          final imgH = (colWidth / 1.88).clamp(135.0, 210.0);
+                          final imgH = (colWidth / 1.88).clamp(135.0, 260.0);
                           return GridView.builder(
                             physics: const AlwaysScrollableScrollPhysics(),
                             padding: const EdgeInsets.symmetric(

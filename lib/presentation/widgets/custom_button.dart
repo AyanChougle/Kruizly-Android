@@ -30,91 +30,77 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
-    final defaultAccent = isDark ? AppColors.primaryLight : AppColors.primary;
-    final effectiveTextColor = textColor ?? (isOutlined ? defaultAccent : Colors.white);
-    final effectiveBorderColor = backgroundColor ?? defaultAccent;
-    final effectiveFontSize = height <= 40 ? 13.0 : 15.0;
+    final defaultAccent = AppColors.primary;
+    final outlineColor = backgroundColor ?? (isDark ? AppColors.primaryLight : AppColors.primary);
+    final effectiveTextColor = textColor ?? (isOutlined ? outlineColor : Colors.white);
+    final effectiveBorderColor = backgroundColor ?? outlineColor;
+    final effectiveFontSize = height <= 40 ? 13.5 : 15.0;
+    final isDisabled = onPressed == null || isLoading;
 
     if (isOutlined) {
-      return Container(
+      return SizedBox(
         width: width ?? double.infinity,
         height: height,
-        decoration: BoxDecoration(
-          color: Colors.transparent,
-          borderRadius: BorderRadius.circular(borderRadius),
-          border: Border.all(
-            color: effectiveBorderColor,
-            width: 1.5,
-          ),
-        ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: isLoading ? null : onPressed,
-            borderRadius: BorderRadius.circular(borderRadius),
-            child: Center(
-              child: isLoading
-                  ? SizedBox(
-                      width: height <= 40 ? 18 : 22,
-                      height: height <= 40 ? 18 : 22,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: effectiveTextColor,
-                      ),
-                    )
-                  : Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (icon != null) ...[
-                          Icon(icon, size: height <= 40 ? 15 : 18, color: effectiveTextColor),
-                          const SizedBox(width: 6),
-                        ],
-                        Flexible(
-                          child: Text(
-                            text,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: effectiveFontSize,
-                              fontWeight: FontWeight.w700,
-                              color: effectiveTextColor,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+        child: OutlinedButton(
+          onPressed: isLoading ? null : onPressed,
+          style: OutlinedButton.styleFrom(
+            foregroundColor: effectiveTextColor,
+            side: BorderSide(
+              color: isDisabled
+                  ? (isDark ? AppColors.border : AppColors.lightBorder)
+                  : effectiveBorderColor,
+              width: 1.4,
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(borderRadius),
             ),
           ),
+          child: isLoading
+              ? SizedBox(
+                  width: height <= 40 ? 18 : 22,
+                  height: height <= 40 ? 18 : 22,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: effectiveTextColor,
+                  ),
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (icon != null) ...[
+                      Icon(icon, size: height <= 40 ? 16 : 18, color: effectiveTextColor),
+                      const SizedBox(width: 6),
+                    ],
+                    Flexible(
+                      child: Text(
+                        text,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: effectiveFontSize,
+                          fontWeight: FontWeight.w600,
+                          color: isDisabled ? context.themeTextMuted : effectiveTextColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
         ),
       );
     }
 
-    return Container(
+    return SizedBox(
       width: width ?? double.infinity,
       height: height,
-      decoration: BoxDecoration(
-        gradient: onPressed == null || isLoading
-            ? null
-            : AppColors.primaryGradient,
-        color: onPressed == null || isLoading
-            ? AppColors.surfaceElevated
-            : null,
-        borderRadius: BorderRadius.circular(borderRadius),
-        boxShadow: onPressed == null || isLoading
-            ? null
-            : [
-                BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.35),
-                  blurRadius: 14,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-      ),
       child: Material(
-        color: Colors.transparent,
+        color: isDisabled
+            ? (isDark ? AppColors.border : AppColors.lightBorder)
+            : (backgroundColor ?? defaultAccent),
+        borderRadius: BorderRadius.circular(borderRadius),
         child: InkWell(
-          onTap: isLoading ? null : onPressed,
+          onTap: isDisabled ? null : onPressed,
           borderRadius: BorderRadius.circular(borderRadius),
           child: Center(
             child: isLoading
@@ -130,7 +116,13 @@ class CustomButton extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       if (icon != null) ...[
-                        Icon(icon, size: 18, color: Colors.white),
+                        Icon(
+                          icon,
+                          size: 18,
+                          color: isDisabled
+                              ? context.themeTextMuted
+                              : (textColor ?? Colors.white),
+                        ),
                         const SizedBox(width: 8),
                       ],
                       Text(
@@ -138,7 +130,9 @@ class CustomButton extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          color: textColor ?? Colors.white,
+                          color: isDisabled
+                              ? context.themeTextMuted
+                              : (textColor ?? Colors.white),
                         ),
                       ),
                     ],

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/invoice_model.dart';
+import '../../routes/app_router.dart';
 import '../../state/app_providers.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/glass_card.dart';
@@ -28,15 +29,17 @@ class InvoiceViewerScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: context.themeBackground,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: context.themeBackground,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
+          tooltip: 'Back',
           icon: Icon(
-            Icons.arrow_back_ios_new,
+            Icons.arrow_back_ios_new_rounded,
             color: context.themeTextPrimary,
-            size: 20,
+            size: 19,
           ),
-          onPressed: () => context.pop(),
+          onPressed: () => context.popOrHome(),
         ),
         title: Text(
           'Invoice #$bookingId',
@@ -48,15 +51,24 @@ class InvoiceViewerScreen extends ConsumerWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(
+            tooltip: 'Share Invoice',
+            icon: Icon(
               Icons.share_outlined,
-              color: AppColors.primaryLight,
+              color: context.themePrimaryText,
             ),
             onPressed: () {
               Share.share(
                 'Check out my Kruzly invoice for booking #$bookingId at https://kruizly.com/invoice.html?id=$bookingId',
               );
             },
+          ),
+          IconButton(
+            tooltip: 'Home',
+            icon: Icon(
+              Icons.home_outlined,
+              color: context.themeTextSecondary,
+            ),
+            onPressed: () => context.go('/home'),
           ),
         ],
       ),
@@ -123,13 +135,12 @@ class InvoiceViewerScreen extends ConsumerWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
-                            'TAX INVOICE',
+                          Text(
+                            'Tax Invoice',
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
-                              color: AppColors.primaryLight,
-                              letterSpacing: 1.5,
+                              color: context.themePrimaryText,
                             ),
                           ),
                           Container(

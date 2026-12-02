@@ -59,9 +59,9 @@ class _CouponInputCardState extends State<CouponInputCard> {
                     c.type.toLowerCase() == 'percent'
                         ? '${c.value.toInt()}% off on rental base'
                         : '₹${c.value.toInt()} flat discount on rental base',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppColors.textSecondary,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: context.themeTextSecondary,
                     ),
                   ),
                 ],
@@ -196,12 +196,12 @@ class _CouponInputCardState extends State<CouponInputCard> {
                     color: AppColors.primary.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: const Text(
+                  child: Text(
                     'FIRST500 (₹500 OFF)',
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.primaryLight,
+                      color: context.themePrimaryText,
                     ),
                   ),
                 ),
@@ -213,19 +213,19 @@ class _CouponInputCardState extends State<CouponInputCard> {
                 },
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 2,
+                    horizontal: 8,
+                    vertical: 3,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(4),
+                    color: AppColors.primary.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(6),
                   ),
-                  child: const Text(
+                  child: Text(
                     'KRUIZ10 (10% OFF)',
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.primaryLight,
+                      color: context.themePrimaryText,
                     ),
                   ),
                 ),

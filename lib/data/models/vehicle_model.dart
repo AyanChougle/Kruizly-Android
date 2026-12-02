@@ -61,34 +61,43 @@ class VehicleModel {
   double get driverPriceDay => driverPrice;
   double get driverPriceHour => driverPrice > 0 ? driverPrice / 24.0 : 83.33;
 
-  String get categoryDisplay {
-    switch (category.toLowerCase()) {
-      case 'suv':
-        return 'SUV';
-      case 'mpv':
-        return 'MPV / 7-Seater';
-      case 'luxury':
-        return 'Luxury';
-      case 'sedan':
-        return 'Premium Sedan';
-      default:
-        return 'Economy Hatchback';
-    }
-  }
+  String get categoryDisplay => switch (category.toLowerCase()) {
+    'suv' => 'SUV',
+    'mpv' => 'MPV / 7-Seater',
+    'luxury' => 'Luxury',
+    'sedan' => 'Premium Sedan',
+    _ => 'Economy Hatchback',
+  };
+
+  static double _parseDouble(dynamic val, [double fallback = 0.0]) => switch (val) {
+    final num n => n.toDouble(),
+    final String s => double.tryParse(s) ?? fallback,
+    _ => fallback,
+  };
+
+  static int _parseInt(dynamic val, [int fallback = 0]) => switch (val) {
+    final int i => i,
+    final num n => n.toInt(),
+    final String s => int.tryParse(s) ?? fallback,
+    _ => fallback,
+  };
+
+  static bool _parseBool(dynamic val) => switch (val) {
+    true || 1 || '1' || 'true' => true,
+    _ => false,
+  };
 
   factory VehicleModel.fromJson(Map<String, dynamic> json) {
-    List<String> parsedGallery = [];
-    if (json['gallery'] is List) {
-      parsedGallery = (json['gallery'] as List).map((e) => e.toString()).toList();
-    }
+    final parsedGallery = switch (json['gallery']) {
+      final List list => list.map((e) => e.toString()).toList(),
+      _ => <String>[],
+    };
 
-    final priceDay = json['priceDay'] is num
-        ? (json['priceDay'] as num).toDouble()
-        : double.tryParse((json['price_day'] ?? json['priceDay'] ?? 0).toString()) ?? 0.0;
-
-    final priceHour = json['priceHour'] is num
-        ? (json['priceHour'] as num).toDouble()
-        : double.tryParse((json['price_hour'] ?? json['priceHour'] ?? (priceDay / 24)).toString()) ?? (priceDay / 24);
+    final priceDay = _parseDouble(json['priceDay'] ?? json['price_day']);
+    final priceHour = _parseDouble(
+      json['priceHour'] ?? json['price_hour'],
+      priceDay / 24,
+    );
 
     final rawModel = (json['model'] ?? '').toString();
     final cleanModel = rawModel
@@ -96,42 +105,34 @@ class VehicleModel {
         .trim();
 
     return VehicleModel(
-      id: json['id'] is int ? json['id'] : int.tryParse(json['id'].toString()) ?? 0,
+      id: _parseInt(json['id']),
       carId: json['carId']?.toString() ?? json['car_id']?.toString(),
       regNo: (json['regNo'] ?? json['reg_no'] ?? '').toString(),
       brand: (json['brand'] ?? '').toString(),
       model: cleanModel.isNotEmpty ? cleanModel : rawModel,
-      year: json['year'] is int ? json['year'] : int.tryParse(json['year'].toString()) ?? 2026,
+      year: _parseInt(json['year'], 2026),
       category: (json['category'] ?? 'economy').toString(),
       transmission: (json['transmission'] ?? 'Manual').toString(),
       fuel: (json['fuel'] ?? 'Petrol').toString(),
-      seats: json['seats'] is int ? json['seats'] : int.tryParse(json['seats'].toString()) ?? 5,
-      bags: json['bags'] is int ? json['bags'] : int.tryParse(json['bags'].toString()) ?? 2,
+      seats: _parseInt(json['seats'], 5),
+      bags: _parseInt(json['bags'], 2),
       priceDay: priceDay,
       priceHour: priceHour,
-      driverPrice: json['driverPrice'] is num
-          ? (json['driverPrice'] as num).toDouble()
-          : double.tryParse((json['driver_price'] ?? 2000).toString()) ?? 2000.0,
-      securityDeposit: json['securityDeposit'] is num
-          ? (json['securityDeposit'] as num).toDouble()
-          : double.tryParse((json['security_deposit'] ?? 3000).toString()) ?? 3000.0,
-      freeKm: json['freeKm'] is int ? json['freeKm'] : int.tryParse((json['free_km'] ?? 250).toString()) ?? 250,
-      extraKm: json['extraKm'] is num
-          ? (json['extraKm'] as num).toDouble()
-          : double.tryParse((json['extra_km'] ?? 15).toString()) ?? 15.0,
+      driverPrice: _parseDouble(json['driverPrice'] ?? json['driver_price'], 2000.0),
+      securityDeposit: _parseDouble(json['securityDeposit'] ?? json['security_deposit'], 3000.0),
+      freeKm: _parseInt(json['freeKm'] ?? json['free_km'], 250),
+      extraKm: _parseDouble(json['extraKm'] ?? json['extra_km'], 15.0),
       location: (json['hub'] ?? json['hubName'] ?? json['hub_name'] ?? json['location'] ?? 'Gavson Business Park, Ghansoli').toString(),
-      isAvailable: json['available'] == 1 ||
-          json['available'] == true ||
-          json['isAvailable'] == true ||
-          json['is_available'] == true ||
-          json['is_available'] == 1,
+      isAvailable: _parseBool(
+        json['available'] ?? json['isAvailable'] ?? json['is_available'],
+      ),
       status: (json['status'] ?? 'available').toString(),
       imageUrl: json['imageUrl']?.toString() ?? json['image']?.toString(),
       gallery: parsedGallery,
       acquisitionType: (json['acquisitionType'] ?? json['acquisition_type'])?.toString(),
       ownerName: (json['ownerName'] ?? json['owner_name'])?.toString(),
       acquisitionDate: (json['acquisitionDate'] ?? json['acquisition_date'])?.toString(),
-      isActiveFleet: json['isActiveFleet'] == true || json['is_active_fleet'] == true || json['isActiveFleet'] == 1,
+      isActiveFleet: _parseBool(json['isActiveFleet'] ?? json['is_active_fleet']),
     );
   }
 

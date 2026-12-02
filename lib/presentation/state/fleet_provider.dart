@@ -136,6 +136,16 @@ class FleetNotifier extends StateNotifier<FleetState> {
   void setSortBy(String sortBy) {
     state = state.copyWith(sortBy: sortBy);
   }
+
+  void resetFilters() {
+    state = state.copyWith(
+      selectedCategory: 'all',
+      selectedTransmission: 'all',
+      selectedHub: 'all',
+      searchQuery: '',
+      sortBy: 'recommended',
+    );
+  }
 }
 
 final fleetProvider = StateNotifierProvider<FleetNotifier, FleetState>((ref) {

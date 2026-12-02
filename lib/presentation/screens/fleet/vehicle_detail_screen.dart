@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../routes/app_router.dart';
 import '../../state/app_providers.dart';
 import '../../state/booking_provider.dart';
 import '../../state/fleet_provider.dart';
@@ -28,15 +29,19 @@ class VehicleDetailScreen extends ConsumerWidget {
           ? AppColors.background
           : AppColors.lightBackground,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: isDark
+            ? AppColors.background
+            : AppColors.lightBackground,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
+          tooltip: 'Back',
           icon: Icon(
-            Icons.arrow_back_ios_new,
+            Icons.arrow_back_ios_new_rounded,
             color: isDark ? AppColors.textPrimary : AppColors.lightTextPrimary,
-            size: 20,
+            size: 19,
           ),
-          onPressed: () => context.pop(),
+          onPressed: () => context.popOrHome(),
         ),
         title: Text(
           'Vehicle Details',
@@ -46,6 +51,17 @@ class VehicleDetailScreen extends ConsumerWidget {
             color: isDark ? AppColors.textPrimary : AppColors.lightTextPrimary,
           ),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Home',
+            icon: Icon(
+              Icons.home_outlined,
+              color: isDark ? AppColors.textSecondary : AppColors.lightTextSecondary,
+              size: 22,
+            ),
+            onPressed: () => context.go('/home'),
+          ),
+        ],
       ),
       body: vehicleAsync.when(
         loading: () => const Center(
@@ -146,28 +162,19 @@ class VehicleDetailScreen extends ConsumerWidget {
                         Container(
                           width: double.infinity,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(16),
                             border: Border.all(
                               color: isDark
-                                  ? Colors.white.withValues(alpha: 0.1)
-                                  : Colors.black.withValues(alpha: 0.08),
+                                  ? AppColors.border
+                                  : AppColors.lightBorder,
                             ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(
-                                  alpha: isDark ? 0.35 : 0.08,
-                                ),
-                                blurRadius: 18,
-                                offset: const Offset(0, 8),
-                              ),
-                            ],
                           ),
                           child: ClipRRect(
-                            borderRadius: BorderRadius.circular(19),
+                            borderRadius: BorderRadius.circular(15),
                             child: AspectRatio(
                               aspectRatio: 1.89,
                               child: Container(
-                                color: const Color(0xFFF3F5F8),
+                                color: const Color(0xFFEDEFF3),
                                 child: buildDetailImage(0),
                               ),
                             ),

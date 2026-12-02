@@ -106,7 +106,7 @@ class FeaturedFleetSection extends ConsumerWidget {
                   'Featured Fleet',
                   style: TextStyle(
                     fontSize: 18,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     color: isDark ? AppColors.textPrimary : AppColors.lightTextPrimary,
                     letterSpacing: -0.2,
                   ),
@@ -115,9 +115,9 @@ class FeaturedFleetSection extends ConsumerWidget {
                 Text(
                   'Lock any car for ₹500 • 24h min. booking',
                   style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white60 : Colors.black54,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: isDark ? AppColors.textSecondary : AppColors.lightTextSecondary,
                   ),
                 ),
               ],
@@ -147,7 +147,7 @@ class FeaturedFleetSection extends ConsumerWidget {
             final isTablet = constraints.maxWidth >= 600;
             if (isTablet) {
               final colWidth = (constraints.maxWidth - 14) / 2;
-              final imgH = (colWidth / 1.88).clamp(135.0, 210.0);
+              final imgH = (colWidth / 1.88).clamp(135.0, 260.0);
               return GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
