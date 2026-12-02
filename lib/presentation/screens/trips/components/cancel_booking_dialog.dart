@@ -50,7 +50,7 @@ class _CancelBookingDialogState extends State<CancelBookingDialog> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Are you sure you want to cancel booking #${widget.bookingId}? Any eligible refund will be processed according to Kruizly cancellation terms.',
+              'Are you sure you want to cancel booking #${widget.bookingId}? Any eligible refund will be processed according to Kruzly cancellation terms.',
               style: TextStyle(
                 fontSize: 13,
                 color: context.themeTextSecondary,

@@ -53,7 +53,7 @@ class VehicleSpecGrid extends ConsumerWidget {
       },
       {
         'label': 'Location',
-        'val': 'Ghansoli Hub',
+        'val': vehicle.location.isNotEmpty ? vehicle.location : 'Ghansoli Hub',
         'icon': Icons.location_on_outlined,
       },
     ];

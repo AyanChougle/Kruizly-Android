@@ -104,8 +104,11 @@ class FleetNotifier extends StateNotifier<FleetState> {
     fetchFleet();
   }
 
-  Future<void> fetchFleet() async {
-    state = state.copyWith(isLoading: true, errorMessage: null);
+  Future<void> fetchFleet({bool silent = false}) async {
+    final shouldShowLoader = !silent && state.allVehicles.isEmpty;
+    if (shouldShowLoader) {
+      state = state.copyWith(isLoading: true, errorMessage: null);
+    }
     try {
       final vehicles = await _ref.read(fleetRepositoryProvider).getVehicles();
       state = state.copyWith(isLoading: false, allVehicles: vehicles);
@@ -132,37 +135,6 @@ class FleetNotifier extends StateNotifier<FleetState> {
 
   void setSortBy(String sortBy) {
     state = state.copyWith(sortBy: sortBy);
-  }
-
-  Future<void> updateVehicle({
-    required int vehicleId,
-    double? priceDay,
-    double? priceHour,
-    bool? isAvailable,
-  }) async {
-    final updatedList = state.allVehicles.map((v) {
-      if (v.id == vehicleId) {
-        return v.copyWith(
-          priceDay: priceDay ?? v.priceDay,
-          priceHour: priceHour ?? v.priceHour,
-          isAvailable: isAvailable ?? v.isAvailable,
-          status: isAvailable != null ? (isAvailable ? 'available' : 'rented') : v.status,
-        );
-      }
-      return v;
-    }).toList();
-
-    state = state.copyWith(allVehicles: updatedList);
-
-    try {
-      final repo = _ref.read(adminRepositoryProvider);
-      await repo.updateVehicle(
-        vehicleId: vehicleId,
-        priceDay: priceDay,
-        priceHour: priceHour,
-        isAvailable: isAvailable,
-      );
-    } catch (_) {}
   }
 }
 

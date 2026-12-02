@@ -87,7 +87,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                       fit: BoxFit.contain,
                       errorBuilder: (context, error, stackTrace) {
                         return const Text(
-                          'Kruizly',
+                          'Kruzly',
                           style: TextStyle(
                             fontSize: 36,
                             fontWeight: FontWeight.w900,

@@ -67,7 +67,11 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         );
 
     if (success && mounted) {
-      context.go('/home');
+      if (context.canPop()) {
+        context.pop(true);
+      } else {
+        context.go('/home');
+      }
     }
   }
 
@@ -106,7 +110,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       fit: BoxFit.contain,
                       errorBuilder: (context, error, stackTrace) {
                         return Text(
-                          'Kruizly',
+                          'Kruzly',
                           style: TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.w900,
@@ -135,7 +139,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Join Kruizly to rent self-drive cars',
+                          'Join Kruzly to rent self-drive cars',
                           style: TextStyle(
                             fontSize: 13,
                             color: context.themeTextSecondary,
@@ -342,7 +346,15 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                         ),
                       ),
                       GestureDetector(
-                        onTap: () => context.pop(),
+                        onTap: () {
+                          final fromSignIn =
+                              GoRouterState.of(context).extra == true;
+                          if (fromSignIn && context.canPop()) {
+                            context.pop();
+                          } else {
+                            context.pushReplacement('/sign-in');
+                          }
+                        },
                         child: Text(
                           'Sign In',
                           style: TextStyle(

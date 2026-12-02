@@ -94,19 +94,30 @@ class VehicleDetailScreen extends ConsumerWidget {
                     : '${AppConfig.mediaBaseUrl}/${vehicle.imageUrl!}';
                 return CachedNetworkImage(
                   imageUrl: netUrl,
-                  fit: BoxFit.contain,
+                  width: double.infinity,
+                  height: double.infinity,
+                  fit: BoxFit.cover,
                   errorWidget: (_, _, _) => Image.asset(
                     AppAssets.carPlaceholder,
-                    fit: BoxFit.contain,
+                    width: double.infinity,
+                    height: double.infinity,
+                    fit: BoxFit.cover,
                   ),
                 );
               }
-              return Image.asset(AppAssets.carPlaceholder, fit: BoxFit.contain);
+              return Image.asset(
+                AppAssets.carPlaceholder,
+                width: double.infinity,
+                height: double.infinity,
+                fit: BoxFit.cover,
+              );
             }
             final asset = candidates[index];
             return Image.asset(
               asset,
-              fit: BoxFit.contain,
+              width: double.infinity,
+              height: double.infinity,
+              fit: BoxFit.cover,
               errorBuilder: (_, _, _) => buildDetailImage(index + 1),
             );
           }
@@ -132,19 +143,34 @@ class VehicleDetailScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(20),
-                          child: Container(
-                            width: double.infinity,
-                            height: 220,
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
+                        Container(
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(
+                              color: isDark
+                                  ? Colors.white.withValues(alpha: 0.1)
+                                  : Colors.black.withValues(alpha: 0.08),
                             ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 10,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(
+                                  alpha: isDark ? 0.35 : 0.08,
+                                ),
+                                blurRadius: 18,
+                                offset: const Offset(0, 8),
+                              ),
+                            ],
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(19),
+                            child: AspectRatio(
+                              aspectRatio: 1.89,
+                              child: Container(
+                                color: const Color(0xFFF3F5F8),
+                                child: buildDetailImage(0),
+                              ),
                             ),
-                            child: Center(child: buildDetailImage(0)),
                           ),
                         ),
                         const SizedBox(height: 16),

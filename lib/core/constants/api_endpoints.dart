@@ -4,7 +4,6 @@ class ApiEndpoints {
   // Users
   static const String usersMe = '''/users/me.php''';
   static const String usersSync = '''/users/sync.php''';
-  static const String partnerCars = '''/users/partner-cars.php''';
 
   // Vehicles / Fleet
   static const String vehicles = '''/vehicles/index.php''';
@@ -38,13 +37,4 @@ class ApiEndpoints {
   // Invoices
   static const String getInvoice = '''/invoices/get.php''';
   static const String pdfInvoice = '''/invoices/pdf.php''';
-
-  // Admin & Operations
-  static const String adminStats = '''/admin/stats.php''';
-  static const String adminBookings = '''/bookings/index.php''';
-  static const String users = '''/users/index.php''';
-  static const String userRole = '''/users/role.php''';
-  static const String paymentsVerify = '''/payments/verify.php''';
-  static const String verificationUserStatus = '''/verification/user-status.php''';
-  static const String verificationList = '''/verification/index.php''';
 }

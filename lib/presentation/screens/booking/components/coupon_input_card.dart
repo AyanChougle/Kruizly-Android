@@ -159,25 +159,57 @@ class _CouponInputCardState extends State<CouponInputCard> {
             ],
           ),
           const SizedBox(height: 8),
-          Row(
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              const Icon(
-                Icons.local_offer_outlined,
-                size: 14,
-                color: AppColors.primaryLight,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.local_offer_outlined,
+                    size: 14,
+                    color: AppColors.primaryLight,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    'Available:',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: context.themeTextSecondary,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 6),
-              Text(
-                'Available: ',
-                style: TextStyle(
-                  fontSize: 11,
-                  color: context.themeTextSecondary,
+              InkWell(
+                onTap: () {
+                  _controller.text = 'FIRST500';
+                  widget.onApply('FIRST500');
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: const Text(
+                    'FIRST500 (₹500 OFF)',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primaryLight,
+                    ),
+                  ),
                 ),
               ),
               InkWell(
                 onTap: () {
-                  _controller.text = 'coupon code';
-                  widget.onApply('coupon code');
+                  _controller.text = 'KRUIZ10';
+                  widget.onApply('KRUIZ10');
                 },
                 child: Container(
                   padding: const EdgeInsets.symmetric(

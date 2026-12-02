@@ -27,7 +27,7 @@ class InvoiceRepository {
   Future<File> downloadInvoicePdf(String bookingId) async {
     try {
       final dir = await getApplicationDocumentsDirectory();
-      final savePath = '${dir.path}/Kruizly_Invoice_$bookingId.pdf';
+      final savePath = '${dir.path}/Kruzly_Invoice_$bookingId.pdf';
 
       final response = await _apiClient.dio.get<List<int>>(
         ApiEndpoints.pdfInvoice,

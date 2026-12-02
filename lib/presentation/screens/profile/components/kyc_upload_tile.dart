@@ -39,7 +39,7 @@ class KycUploadTile extends StatelessWidget {
         title: title,
         subtitle: selectedFile != null
             ? 'Local file selected from device'
-            : 'Stored securely on Kruizly server',
+            : 'Stored securely on Kruzly server',
       );
     }
   }

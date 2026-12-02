@@ -28,11 +28,11 @@ void main() async {
     debugPrint('Firebase initialization notice: $e');
   }
 
-  runApp(const ProviderScope(child: KruizlyApp()));
+  runApp(const ProviderScope(child: KruzlyApp()));
 }
 
-class KruizlyApp extends ConsumerWidget {
-  const KruizlyApp({super.key});
+class KruzlyApp extends ConsumerWidget {
+  const KruzlyApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,7 +40,7 @@ class KruizlyApp extends ConsumerWidget {
     final themeMode = ref.watch(themeModeProvider);
 
     return MaterialApp.router(
-      title: 'Kruizly - Luxury & Drive on Demand',
+      title: 'Kruzly - Luxury & Drive on Demand',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,

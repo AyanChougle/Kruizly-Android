@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../widgets/background_video_widget.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/glass_card.dart';
 
@@ -46,7 +44,7 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
     }
 
     setState(() => _isSending = true);
-    await Future.delayed(const Duration(milliseconds: 600));
+    await Future.delayed(const Duration(milliseconds: 500));
 
     if (mounted) {
       setState(() {
@@ -58,9 +56,9 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
       });
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          backgroundColor: Color(0xFF06D6A0),
+          backgroundColor: AppColors.success,
           content: Text(
-            'Thank you! Your message has been sent to Kruizly Concierge.',
+            'Thank you! Your message has been sent to Kruzly Support.',
           ),
         ),
       );
@@ -74,430 +72,240 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
     }
   }
 
+  Widget _buildFieldLabel(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 12.5,
+          fontWeight: FontWeight.w600,
+          color: context.themeTextSecondary,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: context.themeBackground,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: context.themeBackground,
         elevation: 0,
-        title: Row(
+        title: Text(
+          'Contact & Support',
+          style: TextStyle(
+            fontSize: 19,
+            fontWeight: FontWeight.w700,
+            color: context.themeTextPrimary,
+          ),
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Image.asset(
-              AppAssets.logo,
-              height: 26,
-              errorBuilder: (_, _, _) => const Text('Kruizly'),
-            ),
-            const SizedBox(width: 8),
-            const Text(
-              'CONTACT US',
+            Text(
+              'Need help with a booking or fleet inquiry? Reach out to our team below.',
               style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.5,
-                color: Color(0xFF4FD7FF),
+                fontSize: 13.5,
+                color: context.themeTextSecondary,
+                height: 1.4,
+              ),
+            ),
+            const SizedBox(height: 18),
+
+            // Message Form Card
+            GlassCard(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Send us a message',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: context.themeTextPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  _buildFieldLabel('Full Name *'),
+                  TextField(
+                    controller: _nameController,
+                    style: TextStyle(
+                      color: context.themeTextPrimary,
+                      fontSize: 14,
+                    ),
+                    decoration: const InputDecoration(
+                      hintText: 'Your full name',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+
+                  _buildFieldLabel('Email Address *'),
+                  TextField(
+                    controller: _emailController,
+                    keyboardType: TextInputType.emailAddress,
+                    style: TextStyle(
+                      color: context.themeTextPrimary,
+                      fontSize: 14,
+                    ),
+                    decoration: const InputDecoration(
+                      hintText: 'name@example.com',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+
+                  _buildFieldLabel('Phone Number'),
+                  TextField(
+                    controller: _phoneController,
+                    keyboardType: TextInputType.phone,
+                    style: TextStyle(
+                      color: context.themeTextPrimary,
+                      fontSize: 14,
+                    ),
+                    decoration: const InputDecoration(
+                      hintText: '+91 98765 43210',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+
+                  _buildFieldLabel('Topic'),
+                  DropdownButtonFormField<String>(
+                    initialValue: _subject,
+                    style: TextStyle(
+                      color: context.themeTextPrimary,
+                      fontSize: 14,
+                    ),
+                    dropdownColor: context.themeSurfaceElevated,
+                    items: const [
+                      DropdownMenuItem(
+                        value: 'General Inquiry',
+                        child: Text('General Inquiry'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'Booking Assistance',
+                        child: Text('Booking Assistance'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'Corporate Rental',
+                        child: Text('Corporate Rental'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'Customer Feedback',
+                        child: Text('Customer Feedback'),
+                      ),
+                    ],
+                    onChanged: (val) =>
+                        setState(() => _subject = val ?? 'General Inquiry'),
+                  ),
+                  const SizedBox(height: 12),
+
+                  _buildFieldLabel('Message *'),
+                  TextField(
+                    controller: _messageController,
+                    maxLines: 4,
+                    style: TextStyle(
+                      color: context.themeTextPrimary,
+                      fontSize: 14,
+                    ),
+                    decoration: const InputDecoration(
+                      hintText: 'Tell us how we can help...',
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                  CustomButton(
+                    text: _isSending ? 'Sending...' : 'Send Message',
+                    height: 46,
+                    onPressed: _isSending ? null : _sendMessage,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 18),
+
+            // Direct Contact Details
+            GlassCard(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Direct Support',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: context.themeTextPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  _buildChannelTile(
+                    icon: Icons.phone_outlined,
+                    label: 'Helpline (Tap to Call)',
+                    value: '+91 91671 64547',
+                    valueColor: AppColors.primary,
+                    onTap: () => _launchUrlStr('tel:+919167164547'),
+                  ),
+                  const SizedBox(height: 10),
+
+                  _buildChannelTile(
+                    icon: Icons.mail_outline_rounded,
+                    label: 'Email',
+                    value: 'support@kruizly.com',
+                    valueColor: AppColors.primary,
+                    onTap: () => _launchUrlStr('mailto:support@kruizly.com'),
+                  ),
+                  const SizedBox(height: 10),
+
+                  _buildChannelTile(
+                    icon: Icons.location_on_outlined,
+                    label: 'Office Address',
+                    value: 'Gavson Business Park, Ghansoli, Navi Mumbai',
+                    onTap: () => _launchUrlStr(
+                      'https://maps.google.com/?q=Gavson+Business+Park+Ghansoli',
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _buildSocialPill(
+                          'WhatsApp',
+                          Icons.chat_outlined,
+                          () => _launchUrlStr('https://wa.me/919167164547'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _buildSocialPill(
+                          'Instagram',
+                          Icons.camera_alt_outlined,
+                          () => _launchUrlStr('https://instagram.com/kruzly'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _buildSocialPill(
+                          'Maps',
+                          Icons.open_in_new_rounded,
+                          () => _launchUrlStr(
+                            'https://maps.google.com/?q=Gavson+Business+Park+Ghansoli',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ],
-        ),
-      ),
-      body: BackgroundVideoWidget(
-        isEnabled: true,
-        overlayOpacity: 0.86,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Hero Banner matching media_1789973395982.png
-              Center(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF4FD7FF).withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: const Text(
-                    '• CONTACT US',
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      color: Color(0xFF4FD7FF),
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Center(
-                child: Text(
-                  'Plan your ride with a team that responds fast.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w900,
-                    color: context.themeTextPrimary,
-                    height: 1.2,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 6),
-              Center(
-                child: Text(
-                  'Need support, a customized booking, or fleet information? Reach out and we\'ll get you behind the wheel quickly.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: context.themeTextSecondary,
-                    height: 1.4,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-
-              // CARD 1: GET IN TOUCH - SEND US A MESSAGE
-              GlassCard(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF4FD7FF).withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Text(
-                        '• GET IN TOUCH',
-                        style: TextStyle(
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w800,
-                          color: Color(0xFF4FD7FF),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Send us a message',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: context.themeTextPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Fill out the form below and our concierge team will get back to you shortly.',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        color: context.themeTextSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-
-                    TextField(
-                      controller: _nameController,
-                      style: TextStyle(
-                        color: context.themeTextPrimary,
-                        fontSize: 13,
-                      ),
-                      decoration: const InputDecoration(
-                        labelText: 'FULL NAME *',
-                        hintText: 'Your full name',
-                        border: OutlineInputBorder(),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-
-                    TextField(
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      style: TextStyle(
-                        color: context.themeTextPrimary,
-                        fontSize: 13,
-                      ),
-                      decoration: const InputDecoration(
-                        labelText: 'EMAIL ADDRESS *',
-                        hintText: 'name@example.com',
-                        border: OutlineInputBorder(),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-
-                    TextField(
-                      controller: _phoneController,
-                      keyboardType: TextInputType.phone,
-                      style: TextStyle(
-                        color: context.themeTextPrimary,
-                        fontSize: 13,
-                      ),
-                      decoration: const InputDecoration(
-                        labelText: 'PHONE NUMBER',
-                        hintText: '+91 98765 43210',
-                        border: OutlineInputBorder(),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-
-                    DropdownButtonFormField<String>(
-                      initialValue: _subject,
-                      style: TextStyle(
-                        color: context.themeTextPrimary,
-                        fontSize: 13,
-                      ),
-                      dropdownColor: context.themeSurfaceElevated,
-                      decoration: const InputDecoration(
-                        labelText: 'INQUIRY SUBJECT',
-                        border: OutlineInputBorder(),
-                      ),
-                      items: const [
-                        DropdownMenuItem(
-                          value: 'General Inquiry',
-                          child: Text('General Inquiry'),
-                        ),
-                        DropdownMenuItem(
-                          value: 'Booking Assistance',
-                          child: Text('Booking Assistance'),
-                        ),
-                        DropdownMenuItem(
-                          value: 'Fleet Partnership',
-                          child: Text('Fleet Partnership'),
-                        ),
-                        DropdownMenuItem(
-                          value: 'Corporate Rental',
-                          child: Text('Corporate Rental'),
-                        ),
-                        DropdownMenuItem(
-                          value: 'Customer Feedback',
-                          child: Text('Customer Feedback'),
-                        ),
-                      ],
-                      onChanged: (val) =>
-                          setState(() => _subject = val ?? 'General Inquiry'),
-                    ),
-                    const SizedBox(height: 10),
-
-                    TextField(
-                      controller: _messageController,
-                      maxLines: 4,
-                      style: TextStyle(
-                        color: context.themeTextPrimary,
-                        fontSize: 13,
-                      ),
-                      decoration: const InputDecoration(
-                        labelText: 'YOUR MESSAGE *',
-                        hintText:
-                            'Tell us how we can help with your journey...',
-                        border: OutlineInputBorder(),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-
-                    CustomButton(
-                      text: _isSending ? 'Sending...' : 'SEND MESSAGE →',
-                      height: 44,
-                      onPressed: _isSending ? null : _sendMessage,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 18),
-
-              // CARD 2: DIRECT CHANNELS - CONTACT DETAILS
-              GlassCard(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF06D6A0).withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Text(
-                        '• DIRECT CHANNELS',
-                        style: TextStyle(
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w800,
-                          color: Color(0xFF06D6A0),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Contact Details',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: context.themeTextPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Direct lines to our Mumbai operations and road concierge.',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        color: context.themeTextSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-
-                    // Office Address
-                    _buildChannelTile(
-                      icon: Icons.location_on_outlined,
-                      label: 'OFFICE ADDRESS',
-                      value: 'Gavson Business Park, Navi Mumbai, India',
-                      onTap: () => _launchUrlStr(
-                        'https://maps.google.com/?q=Gavson+Business+Park+Ghansoli',
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-
-                    // Phone Line
-                    _buildChannelTile(
-                      icon: Icons.phone_outlined,
-                      label: 'PHONE LINE (CLICK TO CALL)',
-                      value: '+91 91671 64547',
-                      valueColor: const Color(0xFF4FD7FF),
-                      onTap: () => _launchUrlStr('tel:+919167164547'),
-                    ),
-                    const SizedBox(height: 10),
-
-                    // Direct Email
-                    _buildChannelTile(
-                      icon: Icons.mail_outline_rounded,
-                      label: 'DIRECT EMAIL',
-                      value: 'support@Kruizly.com',
-                      valueColor: const Color(0xFF4FD7FF),
-                      onTap: () => _launchUrlStr('mailto:support@Kruizly.com'),
-                    ),
-                    const SizedBox(height: 16),
-
-                    // Social buttons
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildSocialPill(
-                            'Instagram',
-                            Icons.camera_alt_outlined,
-                            () =>
-                                _launchUrlStr('https://instagram.com/Kruizly'),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: _buildSocialPill(
-                            'Facebook',
-                            Icons.facebook_rounded,
-                            () => _launchUrlStr('https://facebook.com/Kruizly'),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: _buildSocialPill(
-                            'WhatsApp',
-                            Icons.chat_rounded,
-                            () => _launchUrlStr('https://wa.me/919167164547'),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-
-                    // Map View Representation
-                    Container(
-                      height: 140,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF1E293B),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: context.themeBorder),
-                      ),
-                      child: Stack(
-                        children: [
-                          Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(
-                                  Icons.location_on,
-                                  size: 36,
-                                  color: Color(0xFFFF5C77),
-                                ),
-                                const SizedBox(height: 4),
-                                const Text(
-                                  'Gavson Business Park',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w800,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                Text(
-                                  'Ghansoli, Navi Mumbai',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    color: context.themeTextSecondary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Positioned(
-                            bottom: 8,
-                            right: 8,
-                            child: InkWell(
-                              onTap: () => _launchUrlStr(
-                                'https://maps.google.com/?q=Gavson+Business+Park+Ghansoli',
-                              ),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withValues(alpha: 0.7),
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: const Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      'Open Maps',
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w700,
-                                        color: Color(0xFF4FD7FF),
-                                      ),
-                                    ),
-                                    SizedBox(width: 4),
-                                    Icon(
-                                      Icons.open_in_new,
-                                      size: 12,
-                                      color: Color(0xFF4FD7FF),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );
@@ -512,24 +320,17 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: context.themeSurfaceElevated,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: context.themeBorder),
         ),
         child: Row(
           children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: const Color(0xFF4FD7FF).withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(icon, size: 18, color: const Color(0xFF4FD7FF)),
-            ),
+            Icon(icon, size: 20, color: AppColors.primary),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -538,8 +339,8 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
                   Text(
                     label,
                     style: TextStyle(
-                      fontSize: 9.5,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
                       color: context.themeTextMuted,
                     ),
                   ),
@@ -547,13 +348,18 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
                   Text(
                     value,
                     style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w600,
                       color: valueColor ?? context.themeTextPrimary,
                     ),
                   ),
                 ],
               ),
+            ),
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 18,
+              color: context.themeTextMuted,
             ),
           ],
         ),
@@ -564,24 +370,24 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
   Widget _buildSocialPill(String name, IconData icon, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(10),
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
           color: context.themeSurfaceElevated,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(color: context.themeBorder),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 14, color: context.themeTextPrimary),
-            const SizedBox(width: 4),
+            Icon(icon, size: 15, color: context.themeTextPrimary),
+            const SizedBox(width: 5),
             Text(
               name,
               style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
                 color: context.themeTextPrimary,
               ),
             ),

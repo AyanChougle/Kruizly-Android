@@ -42,14 +42,22 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         .read(authProvider.notifier)
         .signInWithEmailPassword(email, password);
     if (success && mounted) {
-      context.go('/home');
+      if (context.canPop()) {
+        context.pop(true);
+      } else {
+        context.go('/home');
+      }
     }
   }
 
   Future<void> _handleGoogleSignIn() async {
     final success = await ref.read(authProvider.notifier).signInWithGoogle();
     if (success && mounted) {
-      context.go('/home');
+      if (context.canPop()) {
+        context.pop(true);
+      } else {
+        context.go('/home');
+      }
     }
   }
 
@@ -60,6 +68,20 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
 
     return Scaffold(
       backgroundColor: context.themeBackground,
+      appBar: context.canPop()
+          ? AppBar(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              leading: IconButton(
+                icon: Icon(
+                  Icons.arrow_back_ios_new,
+                  color: context.themeTextPrimary,
+                  size: 20,
+                ),
+                onPressed: () => context.pop(false),
+              ),
+            )
+          : null,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -76,7 +98,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       fit: BoxFit.contain,
                       errorBuilder: (context, error, stackTrace) {
                         return Text(
-                          'Kruizly',
+                          'Kruzly',
                           style: TextStyle(
                             fontSize: 32,
                             fontWeight: FontWeight.w900,
@@ -312,7 +334,19 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         ),
                       ),
                       GestureDetector(
-                        onTap: () => context.push('/sign-up'),
+                        onTap: () async {
+                          final registered = await context.push<bool>(
+                            '/sign-up',
+                            extra: true,
+                          );
+                          if (registered == true && context.mounted) {
+                            if (context.canPop()) {
+                              context.pop(true);
+                            } else {
+                              context.go('/home');
+                            }
+                          }
+                        },
                         child: Text(
                           'Sign Up',
                           style: TextStyle(

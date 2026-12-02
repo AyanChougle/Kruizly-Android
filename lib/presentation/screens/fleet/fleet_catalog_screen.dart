@@ -26,9 +26,10 @@ class _FleetCatalogScreenState extends ConsumerState<FleetCatalogScreen> {
     final isDark = themeMode == ThemeMode.dark;
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: isDark ? AppColors.background : AppColors.lightBackground,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: isDark ? AppColors.background : AppColors.lightBackground,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         title: Text(
           'Our Fleet',
@@ -134,6 +135,8 @@ class _FleetCatalogScreenState extends ConsumerState<FleetCatalogScreen> {
                       builder: (context, constraints) {
                         final isTablet = constraints.maxWidth >= 600;
                         if (isTablet) {
+                          final colWidth = (constraints.maxWidth - 32 - 14) / 2;
+                          final imgH = (colWidth / 1.88).clamp(135.0, 210.0);
                           return GridView.builder(
                             physics: const AlwaysScrollableScrollPhysics(),
                             padding: const EdgeInsets.symmetric(
@@ -141,11 +144,11 @@ class _FleetCatalogScreenState extends ConsumerState<FleetCatalogScreen> {
                               vertical: 8,
                             ),
                             gridDelegate:
-                                const SliverGridDelegateWithFixedCrossAxisCount(
+                                SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 2,
                               crossAxisSpacing: 14,
                               mainAxisSpacing: 14,
-                              childAspectRatio: 0.82,
+                              mainAxisExtent: imgH + 216,
                             ),
                             itemCount: fleetState.filteredVehicles.length,
                             itemBuilder: (context, index) {

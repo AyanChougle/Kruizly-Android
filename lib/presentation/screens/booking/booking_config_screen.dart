@@ -89,23 +89,36 @@ class _BookingConfigScreenState extends ConsumerState<BookingConfigScreen> {
       );
 
       if (shouldSignIn == true && mounted) {
-        context.push('/sign-in');
+        final signedIn = await context.push<bool>('/sign-in');
+        if (signedIn == true && mounted) {
+          final u = ref.read(authProvider).user;
+          if (u != null) {
+            _nameController.text = u.name;
+            _phoneController.text = u.phone ?? '';
+            _emailController.text = u.email;
+          }
+        }
       }
       return;
     }
 
+    final currentUser = authState.user;
+    final userName = _nameController.text.trim().isNotEmpty
+        ? _nameController.text.trim()
+        : currentUser?.name;
+    final userEmail = _emailController.text.trim().isNotEmpty
+        ? _emailController.text.trim()
+        : currentUser?.email;
+    final userPhone = _phoneController.text.trim().isNotEmpty
+        ? _phoneController.text.trim()
+        : currentUser?.phone;
+
     final bookingId = await ref
         .read(bookingProvider.notifier)
         .submitBooking(
-          userName: _nameController.text.trim().isNotEmpty
-              ? _nameController.text.trim()
-              : null,
-          userEmail: _emailController.text.trim().isNotEmpty
-              ? _emailController.text.trim()
-              : null,
-          userPhone: _phoneController.text.trim().isNotEmpty
-              ? _phoneController.text.trim()
-              : null,
+          userName: userName,
+          userEmail: userEmail,
+          userPhone: userPhone,
         );
 
     if (bookingId != null && mounted) {
@@ -191,16 +204,22 @@ class _BookingConfigScreenState extends ConsumerState<BookingConfigScreen> {
               padding: const EdgeInsets.all(14),
               child: Row(
                 children: [
-                  SizedBox(
-                    width: 90,
-                    height: 60,
-                    child: Center(
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      width: 108,
+                      height: 57,
+                      color: const Color(0xFFF3F5F8),
                       child: Image.asset(
-                        AppAssets.getCarImagePath(vehicle.brand, vehicle.model),
-                        fit: BoxFit.contain,
+                        AppAssets.getFleetImage(vehicle.brand, vehicle.model),
+                        width: 108,
+                        height: 57,
+                        fit: BoxFit.cover,
                         errorBuilder: (_, _, _) => Image.asset(
                           AppAssets.carPlaceholder,
-                          fit: BoxFit.contain,
+                          width: 108,
+                          height: 57,
+                          fit: BoxFit.cover,
                         ),
                       ),
                     ),

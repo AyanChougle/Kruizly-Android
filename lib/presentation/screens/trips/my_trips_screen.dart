@@ -23,9 +23,10 @@ class MyTripsScreen extends ConsumerWidget {
 
     if (!authState.isAuthenticated) {
       return Scaffold(
-        backgroundColor: Colors.transparent,
+        backgroundColor: context.themeBackground,
         appBar: AppBar(
-          backgroundColor: Colors.transparent,
+          backgroundColor: context.themeBackground,
+          surfaceTintColor: Colors.transparent,
           elevation: 0,
           title: Text(
             'My Trips',
@@ -65,10 +66,22 @@ class MyTripsScreen extends ConsumerWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 24),
-                CustomButton(
-                  text: 'Sign In',
-                  width: 160,
-                  onPressed: () => context.push('/sign-in'),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CustomButton(
+                      text: 'Sign In',
+                      width: 136,
+                      onPressed: () => context.push('/sign-in'),
+                    ),
+                    const SizedBox(width: 12),
+                    CustomButton(
+                      text: 'Sign Up',
+                      width: 136,
+                      isOutlined: true,
+                      onPressed: () => context.push('/sign-up'),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -81,9 +94,10 @@ class MyTripsScreen extends ConsumerWidget {
     final tripsNotifier = ref.read(tripsProvider.notifier);
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: context.themeBackground,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: context.themeBackground,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         title: Text(
           'My Trips',
@@ -167,7 +181,7 @@ class MyTripsScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            'Explore the Kruizly fleet and book your next drive.',
+                            'Explore the Kruzly fleet and book your next drive.',
                             style: TextStyle(
                               color: context.themeTextSecondary,
                               fontSize: 13,

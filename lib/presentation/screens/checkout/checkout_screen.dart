@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/booking_model.dart';
-import '../../state/admin_provider.dart';
 import '../../state/app_providers.dart';
 import '../../state/booking_provider.dart';
 import '../../state/trips_provider.dart';
@@ -87,9 +86,8 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
         screenshotMediaId: screenshotMediaId,
       );
 
-      // Refresh trips and admin stats
+      // Refresh trips
       ref.read(tripsProvider.notifier).fetchTrips();
-      ref.invalidate(adminStatsProvider);
 
       if (!mounted) return;
 
@@ -124,6 +122,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
             ElevatedButton(
               onPressed: () {
                 Navigator.pop(ctx);
+                ref.read(bookingProvider.notifier).reset();
                 context.go('/trips');
               },
               style: ElevatedButton.styleFrom(
@@ -679,7 +678,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
               ),
               const SizedBox(width: 6),
               Text(
-                'Direct Hostinger MySQL API • 256-Bit SSL Encrypted',
+                '256-Bit SSL Encrypted • Secure Kruzly Checkout',
                 style: TextStyle(fontSize: 11, color: context.themeTextMuted),
               ),
             ],
@@ -726,7 +725,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          _buildCopyableField(context, 'Beneficiary Account Name', 'Kruizly'),
+          _buildCopyableField(context, 'Beneficiary Account Name', 'Kruzly'),
           const SizedBox(height: 10),
           _buildCopyableField(context, 'Account Number', '003110100014092'),
           const SizedBox(height: 10),

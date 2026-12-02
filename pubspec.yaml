@@ -1,6 +1,6 @@
 name: kruizly
 
-description: "Kruizly - Premium Self-Drive Car Rentals Native Flutter App"
+description: "Kruzly - Premium Self-Drive Car Rentals Native Flutter App"
 
 publish_to: 'none'
 
@@ -52,4 +52,5 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/icons/Kruizly_icon.png"
+  remove_alpha_ios: true
+  image_path: "assets/icons/kruzly_icon.png"

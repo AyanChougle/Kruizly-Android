@@ -54,7 +54,7 @@ class InvoiceViewerScreen extends ConsumerWidget {
             ),
             onPressed: () {
               Share.share(
-                'Check out my Kruizly invoice for booking #$bookingId at https://Kruizly.com/invoice.html?id=$bookingId',
+                'Check out my Kruzly invoice for booking #$bookingId at https://kruizly.com/invoice.html?id=$bookingId',
               );
             },
           ),
@@ -234,7 +234,7 @@ class InvoiceViewerScreen extends ConsumerWidget {
                   icon: Icons.share,
                   onPressed: () {
                     Share.share(
-                      'View Kruizly Invoice: https://Kruizly.com/invoice.html?id=$bookingId',
+                      'View Kruzly Invoice: https://kruizly.com/invoice.html?id=$bookingId',
                     );
                   },
                 ),

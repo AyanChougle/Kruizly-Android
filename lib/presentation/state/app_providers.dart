@@ -8,9 +8,6 @@ import '''../../data/repositories/coupon_repository.dart''';
 import '''../../data/repositories/fleet_repository.dart''';
 import '''../../data/repositories/invoice_repository.dart''';
 import '''../../data/repositories/kyc_repository.dart''';
-import '../../data/models/partner_car_model.dart';
-import '../../data/repositories/admin_repository.dart';
-import '../../data/repositories/partner_repository.dart';
 import '../../data/repositories/payment_repository.dart';
 
 final apiClientProvider = Provider<ApiClient>((ref) => ApiClient());
@@ -43,27 +40,10 @@ final kycRepositoryProvider = Provider<KycRepository>(
   (ref) => KycRepository(apiClient: ref.watch(apiClientProvider)),
 );
 
-final partnerRepositoryProvider = Provider<PartnerRepository>(
-  (ref) => PartnerRepository(apiClient: ref.watch(apiClientProvider)),
-);
-
-final myPartnerCarsProvider =
-    FutureProvider.autoDispose<List<PartnerCarModel>>((ref) async {
-  try {
-    final repo = ref.watch(partnerRepositoryProvider);
-    return await repo.getMyPartnerCars();
-  } catch (_) {
-    return [];
-  }
-});
-
-final adminRepositoryProvider = Provider<AdminRepository>(
-  (ref) => AdminRepository(apiClient: ref.watch(apiClientProvider)),
-);
-
 /// StateNotifier that manages ThemeMode and persists user choice to SharedPreferences
 class ThemeModeNotifier extends StateNotifier<ThemeMode> {
-  static const _key = 'Kruizly_theme_mode';
+  static const _key = 'Kruzly_theme_mode';
+  static const _legacyKey = 'Kruizly_theme_mode';
 
   ThemeModeNotifier() : super(ThemeMode.dark) {
     _loadTheme();
@@ -72,7 +52,7 @@ class ThemeModeNotifier extends StateNotifier<ThemeMode> {
   Future<void> _loadTheme() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final saved = prefs.getString(_key);
+      final saved = prefs.getString(_key) ?? prefs.getString(_legacyKey);
       if (saved == 'light') {
         state = ThemeMode.light;
       } else if (saved == 'dark') {

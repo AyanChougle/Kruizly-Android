@@ -41,12 +41,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   void _handleBookNow(String vehicleId) {
-    final vehicle = ref
-        .read(fleetProvider)
-        .vehicles
-        .firstWhere((v) => v.id.toString() == vehicleId);
-    ref.read(bookingProvider.notifier).setVehicle(vehicle);
-    context.push('/booking');
+    final vehicles = ref.read(fleetProvider).vehicles;
+    final match = vehicles.where((v) => v.id.toString() == vehicleId).firstOrNull;
+    if (match != null) {
+      ref.read(bookingProvider.notifier).setVehicle(match);
+      context.push('/booking');
+      return;
+    }
+    if (vehicleId == '9001') {
+      _handleBookSpecific('bmw');
+    } else if (vehicleId == '9002') {
+      _handleBookTharRoxx();
+    } else if (vehicleId == '9003') {
+      _handleBookSpecific('swift');
+    } else {
+      context.go('/fleet');
+    }
   }
 
   void _handleBookTharRoxx() {
@@ -110,6 +120,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             isAvailable: true,
             status: 'active',
           );
+        } else if (modelKey == 'swift') {
+          return const VehicleModel(
+            id: 9003,
+            regNo: 'FEATURED-SWIFT',
+            brand: 'Maruti Suzuki',
+            model: 'Swift',
+            year: 2026,
+            category: 'economy',
+            transmission: 'Manual',
+            fuel: 'Petrol',
+            seats: 5,
+            bags: 2,
+            priceDay: 2500,
+            priceHour: 104,
+            driverPrice: 1000,
+            securityDeposit: 2000,
+            freeKm: 200,
+            extraKm: 8,
+            location: 'Pune',
+            isAvailable: true,
+            status: 'active',
+          );
         } else if (modelKey == 'innova') {
           return const VehicleModel(
             id: 9004,
@@ -167,9 +199,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final isDark = themeMode == ThemeMode.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF030712) : const Color(0xFFF8FAFC),
+      backgroundColor: isDark ? AppColors.background : AppColors.lightBackground,
       appBar: AppBar(
-        backgroundColor: isDark ? const Color(0xFF070D19) : Colors.white,
+        backgroundColor: isDark ? AppColors.background : Colors.white,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         titleSpacing: 16,
@@ -182,10 +214,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ),
         title: Image.asset(
           isDark ? AppAssets.logoDark : AppAssets.logoLight,
-          height: 32,
+          height: 36,
           fit: BoxFit.contain,
           errorBuilder: (_, _, _) => Text(
-            'Kruizly',
+            'Kruzly',
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w900,
@@ -195,46 +227,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ),
         actions: [
-          if (authState.isAuthenticated && (authState.user?.isStaff ?? false))
-            Padding(
-              padding: const EdgeInsets.only(right: 6),
-              child: GestureDetector(
-                onTap: () => context.push('/staff-portal'),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF06D6A0).withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: const Color(0xFF06D6A0).withValues(alpha: 0.4),
-                    ),
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.admin_panel_settings_rounded,
-                        color: Color(0xFF06D6A0),
-                        size: 15,
-                      ),
-                      SizedBox(width: 4),
-                      Text(
-                        'STAFF',
-                        style: TextStyle(
-                          color: Color(0xFF06D6A0),
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 0.6,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
           if (authState.isAuthenticated)
             Padding(
               padding: const EdgeInsets.only(right: 14),
@@ -286,19 +278,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // 1. Quick Search Capsule
+                  // 1. Quick Search Field
                   GestureDetector(
                     onTap: () => context.go('/fleet'),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 14,
-                        vertical: 10,
+                        vertical: 12,
                       ),
                       decoration: BoxDecoration(
                         color: isDark
-                            ? const Color(0xFF0F172A)
-                            : const Color(0xFFF1F5F9),
-                        borderRadius: BorderRadius.circular(16),
+                            ? const Color(0xFF101620)
+                            : Colors.white,
+                        borderRadius: BorderRadius.circular(14),
                         border: Border.all(
                           color: isDark
                               ? const Color(0xFF1E293B)
@@ -307,148 +299,100 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                       child: Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.search_rounded,
                             size: 20,
-                            color: AppColors.primary,
+                            color: isDark
+                                ? const Color(0xFF94A3B8)
+                                : const Color(0xFF64748B),
                           ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              'Search Thar Roxx, BMW 520D, Innova, Creta...',
+                              'Search cars by model or hub...',
                               style: TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w600,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
                                 color: isDark
-                                    ? Colors.white54
+                                    ? const Color(0xFF94A3B8)
                                     : const Color(0xFF64748B),
                               ),
                             ),
                           ),
-                          Container(
-                            padding: const EdgeInsets.all(5),
-                            decoration: BoxDecoration(
-                              color: AppColors.primary.withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: const Icon(
-                              Icons.tune_rounded,
-                              size: 15,
-                              color: AppColors.primary,
-                            ),
+                          Icon(
+                            Icons.tune_rounded,
+                            size: 18,
+                            color: isDark
+                                ? const Color(0xFF94A3B8)
+                                : const Color(0xFF64748B),
                           ),
                         ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
 
-                  // 2. Star Hero Highlights Carousel
+                  // 2. Featured Hero Carousel
                   HomeHeroBanner(
                     onExploreTap: () => context.go('/fleet'),
                     onBookTharRoxx: _handleBookTharRoxx,
                     onBookSpecific: _handleBookSpecific,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 18),
 
-                  // 3. First Ride Discount Promo Banner
+                  // 3. Trip Planner Card
+                  QuickSearchCard(onSearch: _handleQuickSearch),
+                  const SizedBox(height: 12),
+
+                  // Subtle Promo Line (instead of bright gradient banner card)
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 11,
+                      horizontal: 12,
+                      vertical: 10,
                     ),
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [
-                          Color(0xFF1A1303),
-                          Color(0xFF2E2007),
-                          Color(0xFF45300B),
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
+                      color: AppColors.primary.withValues(
+                        alpha: isDark ? 0.12 : 0.07,
                       ),
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: const Color(0xFFFFB703).withValues(alpha: 0.35),
-                        width: 1,
+                        color: AppColors.primary.withValues(alpha: 0.22),
                       ),
                     ),
                     child: Row(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFFB703).withValues(alpha: 0.18),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.discount_rounded,
-                            color: Color(0xFFFFB703),
-                            size: 18,
-                          ),
+                        const Icon(
+                          Icons.local_offer_outlined,
+                          size: 16,
+                          color: AppColors.primary,
                         ),
-                        const SizedBox(width: 10),
-                        const Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Flat ₹500 OFF On First Self-Drive',
-                                style: TextStyle(
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w900,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              SizedBox(height: 1),
-                              Text(
-                                'Use coupon code FIRST500 at checkout',
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  color: Color(0xFFFFE8A3),
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 9,
-                            vertical: 4.5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFFB703),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: const Text(
-                            'FIRST500',
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'First ride? Use code FIRST500 for ₹500 off',
                             style: TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w900,
-                              color: Colors.black87,
-                              letterSpacing: 0.5,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: isDark
+                                  ? AppColors.textPrimary
+                                  : AppColors.lightTextPrimary,
                             ),
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
-
-                  // 4. Plan Your Drive Reservation Capsule
-                  QuickSearchCard(onSearch: _handleQuickSearch),
                   const SizedBox(height: 22),
 
-                  // 5. Explore by Category Section
+                  // 4. Browse by Category
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Explore Fleet by Category',
+                        'Browse by Category',
                         style: TextStyle(
                           fontSize: 17,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w800,
                           color: isDark
                               ? AppColors.textPrimary
                               : AppColors.lightTextPrimary,
@@ -458,7 +402,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       TextButton(
                         onPressed: () => context.go('/fleet'),
                         child: const Text(
-                          'All Fleets',
+                          'View All',
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
@@ -475,17 +419,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                   const SizedBox(height: 22),
 
-                  // 6. Featured Fleet Showcase
+                  // 5. Featured Fleet
                   FeaturedFleetSection(
                     onVehicleTap: _handleVehicleTap,
                     onBookNow: _handleBookNow,
                     onViewAll: () => context.go('/fleet'),
                   ),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: 20),
 
-                  // 7. Why Kruizly Trust Pillars
+                  // 6. Customer Assurances
                   const WhyChooseSection(),
-                  const SizedBox(height: 95),
+                  const SizedBox(height: 24),
                 ],
               ),
             ),

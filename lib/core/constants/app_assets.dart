@@ -44,10 +44,10 @@ class AppAssets {
     'm5': 'assets/fleet/BMW 520D.png',
 
     // Toyota Taisor / Rumion / Crysta
-    'taisor': 'assets/fleet/Toyota Urban Cruiser Taisor.png',
-    'toyota taisor': 'assets/fleet/Toyota Urban Cruiser Taisor.png',
-    'urban cruiser taisor': 'assets/fleet/Toyota Urban Cruiser Taisor.png',
-    'toyota urban cruiser taisor': 'assets/fleet/Toyota Urban Cruiser Taisor.png',
+    'taisor': 'assets/fleet/Toyota Taisor.png',
+    'toyota taisor': 'assets/fleet/Toyota Taisor.png',
+    'urban cruiser taisor': 'assets/fleet/Toyota Taisor.png',
+    'toyota urban cruiser taisor': 'assets/fleet/Toyota Taisor.png',
     'rumion': 'assets/fleet/Toyota Rumion.png',
     'toyota rumion': 'assets/fleet/Toyota Rumion.png',
     'innova': 'assets/fleet/Toyota Innova Crysta.png',
@@ -57,19 +57,19 @@ class AppAssets {
     'toyota glanza': 'assets/fleet/Toyota Glanza.png',
 
     // MG Hector
-    'mg hector': 'assets/fleet/MG Hector.jpg',
-    'hector': 'assets/fleet/MG Hector.jpg',
+    'mg hector': 'assets/fleet/MG Hector.png',
+    'hector': 'assets/fleet/MG Hector.png',
 
     // Kia
-    'seltos': 'assets/fleet/Kia Carens.png',
-    'kia seltos': 'assets/fleet/Kia Carens.png',
-    'seltos sunroof': 'assets/fleet/Kia Carens.png',
+    'seltos': 'assets/fleet/Seltos.png',
+    'kia seltos': 'assets/fleet/Seltos.png',
+    'seltos sunroof': 'assets/fleet/Seltos.png',
     'carens': 'assets/fleet/Kia Carens.png',
     'kia carens': 'assets/fleet/Kia Carens.png',
 
     // Tata
-    'tigor': 'assets/fleet/Tata Altroz.png',
-    'tata tigor': 'assets/fleet/Tata Altroz.png',
+    'tigor': 'assets/fleet/Tigor.jpg',
+    'tata tigor': 'assets/fleet/Tigor.jpg',
     'altroz': 'assets/fleet/Tata Altroz.png',
     'tata altroz': 'assets/fleet/Tata Altroz.png',
     'punch': 'assets/fleet/Tata Punch.png',
@@ -146,7 +146,7 @@ class AppAssets {
     // 0. Keyword-based authoritative matching
     if (combinedKey.contains('thar roxx') || modelKey.contains('thar roxx') || combinedKey.contains('roxx')) {
       candidates.add('assets/fleet/Mahindra Thar Roxx.png');
-      candidates.add('assets/fleet/Thar Roxx.png');
+      candidates.add('assets/fleet/thar roxx.png');
       candidates.add('assets/fleet/Thar Roxx.jpg');
     } else if (combinedKey.contains('thar') || modelKey.contains('thar')) {
       candidates.add('assets/fleet/Mahindra Thar.png');
@@ -168,7 +168,7 @@ class AppAssets {
       candidates.add('assets/fleet/Toyota Innova Crysta.png');
     }
     if (combinedKey.contains('taisor') || modelKey.contains('taisor')) {
-      candidates.add('assets/fleet/Toyota Urban Cruiser Taisor.png');
+      candidates.add('assets/fleet/Toyota Taisor.png');
     }
     if (combinedKey.contains('safari') || modelKey.contains('safari')) {
       candidates.add('assets/fleet/Tata Safari.png');
@@ -185,9 +185,15 @@ class AppAssets {
     if (combinedKey.contains('altroz') || modelKey.contains('altroz')) {
       candidates.add('assets/fleet/Tata Altroz.png');
     }
+    if (combinedKey.contains('tigor') || modelKey.contains('tigor')) {
+      candidates.add('assets/fleet/Tigor.jpg');
+    }
+    if (combinedKey.contains('seltos') || modelKey.contains('seltos')) {
+      candidates.add('assets/fleet/Seltos.png');
+    }
     if (combinedKey.contains('hector') || modelKey.contains('hector')) {
       candidates.add('assets/fleet/MG Hector.png');
-      candidates.add('assets/fleet/MG Hector.jpg');
+      candidates.add('assets/fleet/MG hector.jpg');
     }
     if (combinedKey.contains('swift') || modelKey.contains('swift')) {
       candidates.add('assets/fleet/Maruti Suzuki Swift.png');
@@ -206,6 +212,7 @@ class AppAssets {
     }
     if (combinedKey.contains('bmw') || modelKey.contains('bmw') || modelKey.contains('520d') || modelKey.contains('m5')) {
       candidates.add('assets/fleet/BMW 520D.png');
+      candidates.add('assets/fleet/BMW.png');
     }
 
     // 1. Direct server path if provided and points to local assets

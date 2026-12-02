@@ -293,7 +293,7 @@ class ImagePreviewDialog extends StatelessWidget {
             Text(
               file != null
                   ? file!.path.split(Platform.pathSeparator).last
-                  : 'Document stored on Kruizly secure host',
+                  : 'Document stored on Kruzly secure host',
               style: const TextStyle(color: Colors.white54, fontSize: 12),
               textAlign: TextAlign.center,
             ),

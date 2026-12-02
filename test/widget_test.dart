@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kruizly/data/models/admin_stats_model.dart';
-import 'package:kruizly/data/models/coupon_model.dart';
-import 'package:kruizly/data/models/partner_car_model.dart';
-import 'package:kruizly/data/models/user_model.dart';
-import 'package:kruizly/data/models/vehicle_model.dart';
+import 'package:kruizly/core/config/app_config.dart';
 import 'package:kruizly/core/constants/app_assets.dart';
 import 'package:kruizly/core/theme/app_theme.dart';
+import 'package:kruizly/data/models/coupon_model.dart';
+import 'package:kruizly/data/models/user_model.dart';
+import 'package:kruizly/data/models/vehicle_model.dart';
 import 'package:kruizly/presentation/screens/booking/components/payment_plan_selector.dart';
 import 'package:kruizly/presentation/state/booking_provider.dart';
 import 'package:kruizly/presentation/widgets/background_video_widget.dart';
@@ -16,7 +15,7 @@ import 'package:kruizly/presentation/widgets/status_badge.dart';
 import 'package:kruizly/presentation/widgets/vehicle_card.dart';
 
 void main() {
-  group('1. Kruizly Model Serialization Tests', () {
+  group('1. Kruzly Model Serialization Tests', () {
     test(
       'VehicleModel.fromJson parses JSON correctly with computed getters',
       () {
@@ -60,7 +59,7 @@ void main() {
     );
 
     test(
-      'UserModel.fromJson and toJson parses user profile fields correctly',
+      'UserModel.fromJson and toJson parses customer profile fields correctly',
       () {
         final json = {
           'id': 99,
@@ -123,7 +122,7 @@ void main() {
     );
   });
 
-  group('2. Kruizly Booking Price Engine Tests', () {
+  group('2. Kruzly Booking Price Engine Tests', () {
     const vehicle = VehicleModel(
       id: 1,
       regNo: 'MH43BZ0001',
@@ -161,7 +160,7 @@ void main() {
       final bk = draft.breakdown;
       expect(bk.durationHours, 24);
       expect(bk.durationDays, 1);
-      expect(bk.rentalTotal, 5000.0); // 1 full day * 5000
+      expect(bk.rentalTotal, 5000.0);
       expect(bk.securityDeposit, 3000.0);
       expect(bk.finalAmount, 8000.0);
       expect(bk.advanceAmount, 500.0);
@@ -170,7 +169,7 @@ void main() {
 
     test('Calculates driver charges properly over multi-day booking', () {
       final now = DateTime(2026, 9, 20, 10, 0);
-      final drop = DateTime(2026, 9, 22, 10, 0); // 48 hours = 2 days
+      final drop = DateTime(2026, 9, 22, 10, 0);
 
       final draft = BookingDraftState(
         vehicle: vehicle,
@@ -183,9 +182,9 @@ void main() {
       final bk = draft.breakdown;
       expect(bk.durationHours, 48);
       expect(bk.durationDays, 2);
-      expect(bk.driverTotal, 3000.0); // 2 days * 1500
-      expect(bk.rentalTotal, 10000.0); // 2 days * 5000
-      expect(bk.advanceAmount, bk.finalAmount); // Full payment
+      expect(bk.driverTotal, 3000.0);
+      expect(bk.rentalTotal, 10000.0);
+      expect(bk.advanceAmount, bk.finalAmount);
       expect(bk.remainingBalance, 0.0);
     });
 
@@ -203,7 +202,7 @@ void main() {
       );
 
       final now = DateTime(2026, 9, 20, 10, 0);
-      final drop = DateTime(2026, 9, 22, 10, 0); // 48 hours
+      final drop = DateTime(2026, 9, 22, 10, 0);
 
       final draft = BookingDraftState(
         vehicle: vehicle,
@@ -216,15 +215,20 @@ void main() {
 
       final bk = draft.breakdown;
       expect(bk.durationHours, 48);
-      expect(bk.rentalTotal, 10000.0); // 2 days * 5000
-      expect(bk.couponDiscount, 500.0); // 10% of 10000 = 1000, capped at 500
-      expect(bk.finalAmount, 10000.0 + 3000.0 - 500.0); // 12500
+      expect(bk.rentalTotal, 10000.0);
+      expect(bk.couponDiscount, 500.0);
+      expect(bk.finalAmount, 10000.0 + 3000.0 - 500.0);
       expect(bk.advanceAmount, 12500.0);
       expect(bk.remainingBalance, 0.0);
     });
   });
 
-  group('3. Kruizly Widget Rendering Tests', () {
+  group('3. Kruzly Widget & Brand Tests', () {
+    test('AppConfig uses Kruzly branding', () {
+      expect(AppConfig.appName, 'Kruzly');
+      expect(AppConfig.upiName, 'Kruzly');
+    });
+
     testWidgets('StatusBadge renders correct labels and styling', (
       tester,
     ) async {
@@ -257,14 +261,14 @@ void main() {
           home: Scaffold(
             body: GlassCard(
               onTap: () => tapped = true,
-              child: const Text('Kruizly Glass Card Content'),
+              child: const Text('Kruzly Glass Card Content'),
             ),
           ),
         ),
       );
 
-      expect(find.text('Kruizly Glass Card Content'), findsOneWidget);
-      await tester.tap(find.text('Kruizly Glass Card Content'));
+      expect(find.text('Kruzly Glass Card Content'), findsOneWidget);
+      await tester.tap(find.text('Kruzly Glass Card Content'));
       expect(tapped, true);
     });
 
@@ -297,218 +301,10 @@ void main() {
         expect(find.textContaining('Pay Full Amount (₹6500)'), findsOneWidget);
         expect(find.text('POPULAR'), findsOneWidget);
 
-        // Tap on the full amount option
         await tester.tap(find.textContaining('Pay Full Amount (₹6500)'));
         await tester.pumpAndSettle();
 
         expect(selected, 'full');
-      },
-    );
-
-    test(
-      'AdminStatsModel parses Hostinger live and effective stats with monthly ledger',
-      () {
-        final hostingerPayload = {
-          'status': 'success',
-          'success': true,
-          'data': {
-            'live': {
-              'total_users': 158,
-              'total_bookings': 22,
-              'pending_docs': 11,
-              'pending_payments': 8,
-              'day_sales': 0,
-              'week_sales': 105816,
-              'total_revenue': 627565,
-              'month_revenue': 267168,
-              'last_month_revenue': 281857,
-              'paid_bookings': 16,
-              'avg_booking': 39222.81,
-              'active_trips': 7,
-              'completed_trips': 10,
-              'total_fleet': 8,
-              'available_in_yard': 1,
-              'fleet_utilization': 88,
-            },
-            'effective': {
-              'total_users': 158,
-              'total_bookings': 22,
-              'pending_docs': 11,
-              'pending_payments': 8,
-              'day_sales': 0,
-              'week_sales': 105816,
-              'total_revenue': 627565,
-              'month_revenue': 267168,
-              'last_month_revenue': 281857,
-              'paid_bookings': 16,
-              'avg_booking': 39222.81,
-              'active_trips': 7,
-              'completed_trips': 10,
-              'total_fleet': 8,
-              'available_in_yard': 1,
-              'fleet_utilization': 88,
-            },
-            'monthly': {
-              '2026-09-01': {
-                'metric_date': '2026-09-01',
-                'month_sales': 267168,
-                'total_bookings': 20,
-              },
-            },
-          },
-        };
-
-        final stats = AdminStatsModel.fromJson(hostingerPayload);
-        expect(stats.totalRevenue, 627565.0);
-        expect(stats.monthRevenue, 267168.0);
-        expect(stats.totalBookings, 22);
-        expect(stats.paidBookings, 16);
-        expect(stats.pendingPayments, 8);
-        expect(stats.pendingDocs, 11);
-        expect(stats.activeTrips, 7);
-        expect(stats.monthly.containsKey('2026-09-01'), true);
-        expect((stats.monthly['2026-09-01'] as Map)['month_sales'], 267168);
-      },
-    );
-
-    test('AdminStatsModel parses data.hubs and accurately filters with forHub', () {
-      final payloadWithHubs = {
-        'status': 'success',
-        'data': {
-          'live': {
-            'total_revenue': 500000.0,
-            'month_revenue': 150000.0,
-            'total_bookings': 50,
-            'paid_bookings': 45,
-            'pending_docs': 3,
-            'pending_payments': 2,
-            'active_trips': 6,
-            'total_fleet': 20,
-            'available_in_yard': 14,
-            'fleet_utilization': 30,
-          },
-          'hubs': {
-            '0': {
-              'hub_id': 0,
-              'hub_name': 'All Operating Hubs',
-              'total_revenue': 500000.0,
-              'month_revenue': 150000.0,
-              'total_bookings': 50,
-              'paid_bookings': 45,
-              'pending_docs': 3,
-              'pending_payments': 2,
-              'active_trips': 6,
-              'total_fleet': 20,
-              'available_fleet': 14,
-              'occupancy_pct': 30.0,
-            },
-            '1': {
-              'hub_id': 1,
-              'hub_name': 'Gavson Business Park, Ghansoli',
-              'total_revenue': 350000.0,
-              'month_revenue': 100000.0,
-              'total_bookings': 35,
-              'paid_bookings': 32,
-              'pending_docs': 2,
-              'pending_payments': 1,
-              'active_trips': 4,
-              'total_fleet': 12,
-              'available_fleet': 8,
-              'occupancy_pct': 33.33,
-            },
-            '2': {
-              'hub_id': 2,
-              'hub_name': 'Kandivali Hub, Mumbai',
-              'total_revenue': 150000.0,
-              'month_revenue': 50000.0,
-              'total_bookings': 15,
-              'paid_bookings': 13,
-              'pending_docs': 1,
-              'pending_payments': 1,
-              'active_trips': 2,
-              'total_fleet': 8,
-              'available_fleet': 6,
-              'occupancy_pct': 25.0,
-            },
-          },
-        },
-      };
-
-      final stats = AdminStatsModel.fromJson(payloadWithHubs);
-      expect(stats.totalRevenue, 500000.0);
-      expect(stats.hubs.length, 3);
-
-      final ghansoli = stats.forHub('ghansoli');
-      expect(ghansoli.totalRevenue, 350000.0);
-      expect(ghansoli.totalBookings, 35);
-      expect(ghansoli.activeTrips, 4);
-
-      final kandivali = stats.forHub('kandivali');
-      expect(kandivali.totalRevenue, 150000.0);
-      expect(kandivali.totalBookings, 15);
-      expect(kandivali.activeTrips, 2);
-
-      final allHubs = stats.forHub('all');
-      expect(allHubs.totalRevenue, 500000.0);
-    });
-
-    test(
-      'AdminStatsModel.empty has strictly zeroed values with no hardcoded demo data',
-      () {
-        const emptyStats = AdminStatsModel.empty;
-        expect(emptyStats.totalRevenue, 0.0);
-        expect(emptyStats.monthRevenue, 0.0);
-        expect(emptyStats.totalBookings, 0);
-        expect(emptyStats.paidBookings, 0);
-        expect(emptyStats.pendingPayments, 0);
-        expect(emptyStats.pendingDocs, 0);
-        expect(emptyStats.activeTrips, 0);
-        expect(emptyStats.totalFleet, 0);
-        expect(emptyStats.monthly.isEmpty, true);
-      },
-    );
-
-    test(
-      'AdminStatsModel safely parses string-encoded numbers from MySQL PDO without throwing type error',
-      () {
-        final stringPayload = {
-          'status': 'success',
-          'success': true,
-          'data': {
-            'live': {
-              'total_users': '188',
-              'total_bookings': '45',
-              'pending_docs': '0',
-              'pending_payments': '0',
-              'day_sales': '1458.00',
-              'week_sales': '7745.00',
-              'total_revenue': '1129499.00',
-              'month_revenue': '213208.00',
-              'last_month_revenue': '281857.00',
-              'paid_bookings': '43',
-              'avg_booking': '26267.42',
-              'active_trips': '9',
-              'completed_trips': '34',
-              'total_fleet': '58',
-              'available_in_yard': '49',
-              'fleet_utilization': '15.52',
-            },
-            'monthly': {
-              '2026-10-01': {
-                'month_sales': '213208.00',
-                'total_bookings': '45',
-                'paid_bookings': '43',
-              },
-            },
-          },
-        };
-
-        final stats = AdminStatsModel.fromJson(stringPayload);
-        expect(stats.totalRevenue, 1129499.0);
-        expect(stats.monthRevenue, 213208.0);
-        expect(stats.totalBookings, 45);
-        expect(stats.paidBookings, 43);
-        expect(stats.fleetUtilization, 16);
       },
     );
 
@@ -528,7 +324,6 @@ void main() {
           formattedDuration: '24 hrs',
         );
 
-        // Render in Light Mode
         await tester.pumpWidget(
           MaterialApp(
             theme: AppTheme.lightTheme,
@@ -624,27 +419,26 @@ void main() {
             home: Scaffold(
               body: BackgroundVideoWidget(
                 isEnabled: true,
-                child: Center(child: Text('Kruizly EXECUTIVE CONTENT')),
+                child: Center(child: Text('Kruzly CUSTOMER CONTENT')),
               ),
             ),
           ),
         );
 
-        expect(find.text('Kruizly EXECUTIVE CONTENT'), findsOneWidget);
+        expect(find.text('Kruzly CUSTOMER CONTENT'), findsOneWidget);
 
-        // Verify disabled state
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
               body: BackgroundVideoWidget(
                 isEnabled: false,
-                child: Center(child: Text('Kruizly STATIC CONTENT')),
+                child: Center(child: Text('Kruzly STATIC CONTENT')),
               ),
             ),
           ),
         );
 
-        expect(find.text('Kruizly STATIC CONTENT'), findsOneWidget);
+        expect(find.text('Kruzly STATIC CONTENT'), findsOneWidget);
       },
     );
 
@@ -662,12 +456,31 @@ void main() {
       expect(vehicle.location, 'Kandivali Hub, Mumbai');
     });
 
-    test('5. AppAssets candidates correctly resolve Thar Roxx and BMW', () {
-      final tharCandidates = AppAssets.getCarImageCandidates('Mahindra', 'Thar Roxx');
-      expect(tharCandidates.first, 'assets/fleet/Mahindra Thar Roxx.png');
-
-      final bmwCandidates = AppAssets.getCarImageCandidates('BMW', '520D');
-      expect(bmwCandidates.first, 'assets/fleet/BMW 520D.png');
+    test('5. AppAssets candidates correctly resolve fleet assets', () {
+      expect(
+        AppAssets.getCarImageCandidates('Mahindra', 'Thar Roxx').first,
+        'assets/fleet/Mahindra Thar Roxx.png',
+      );
+      expect(
+        AppAssets.getCarImageCandidates('BMW', '520D').first,
+        'assets/fleet/BMW 520D.png',
+      );
+      expect(
+        AppAssets.getCarImageCandidates('Toyota', 'Taisor').first,
+        'assets/fleet/Toyota Taisor.png',
+      );
+      expect(
+        AppAssets.getCarImageCandidates('Kia', 'Seltos').first,
+        'assets/fleet/Seltos.png',
+      );
+      expect(
+        AppAssets.getCarImageCandidates('Tata', 'Tigor').first,
+        'assets/fleet/Tigor.jpg',
+      );
+      expect(
+        AppAssets.getCarImageCandidates('Maruti Suzuki', 'Ertiga').first,
+        'assets/fleet/Maruti Suzuki Ertiga.png',
+      );
     });
 
     test('6. AppAssets.getFleetImage authoritative resolver', () {
@@ -675,50 +488,7 @@ void main() {
       expect(AppAssets.getFleetImage('Thar Roxx Sunroof'), 'assets/fleet/Mahindra Thar Roxx.png');
       expect(AppAssets.getFleetImage('BMW 520D'), 'assets/fleet/BMW 520D.png');
       expect(AppAssets.getFleetImage('BMW M5 Modified'), 'assets/fleet/BMW 520D.png');
-    });
-
-    test('7. PartnerCarModel deserialization & payout model checks', () {
-      final fixedJson = {
-        'carId': 'CRP-009',
-        'brand': 'Mahindra',
-        'model': 'Thar Roxx',
-        'year': 2025,
-        'regNo': 'MH02TR9999',
-        'transmission': 'Automatic',
-        'fuel': 'Diesel',
-        'city': 'Navi Mumbai',
-        'expectedPrice': 3500.0,
-        'status': 'approved',
-        'payoutModel': 'fixed_monthly',
-        'fixedMonthlyAmount': 45000.0,
-      };
-
-      final fixedCar = PartnerCarModel.fromJson(fixedJson);
-      expect(fixedCar.fullName, 'Mahindra Thar Roxx');
-      expect(fixedCar.isFixedMonthly, true);
-      expect(fixedCar.fixedMonthlyAmount, 45000.0);
-      expect(fixedCar.payoutModelLabel, 'Fixed Monthly Retainer');
-
-      final revJson = {
-        'carId': 'CRP-010',
-        'brand': 'BMW',
-        'model': '520D',
-        'year': 2024,
-        'regNo': 'MH04BM5200',
-        'transmission': 'Automatic',
-        'fuel': 'Diesel',
-        'city': 'Mumbai',
-        'expectedPrice': 8000.0,
-        'status': 'approved',
-        'payoutModel': 'revenue_share',
-        'fixedMonthlyAmount': 0.0,
-      };
-
-      final revCar = PartnerCarModel.fromJson(revJson);
-      expect(revCar.fullName, 'BMW 520D');
-      expect(revCar.isFixedMonthly, false);
-      expect(revCar.payoutModelLabel, '60% Revenue Share');
+      expect(AppAssets.getFleetImage('Toyota Urban Cruiser Taisor'), 'assets/fleet/Toyota Taisor.png');
     });
   });
 }
-

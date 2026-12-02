@@ -14,7 +14,7 @@ class CategorySelector extends StatelessWidget {
   static const List<Map<String, dynamic>> categories = [
     {
       'id': 'all',
-      'label': 'All Fleet',
+      'label': 'All',
       'icon': Icons.grid_view_rounded,
     },
     {
@@ -24,23 +24,23 @@ class CategorySelector extends StatelessWidget {
     },
     {
       'id': 'luxury',
-      'label': 'Executive Luxury',
-      'icon': Icons.diamond_rounded,
+      'label': 'Luxury',
+      'icon': Icons.diamond_outlined,
     },
     {
       'id': 'mpv',
-      'label': '7-Seaters / MPVs',
-      'icon': Icons.groups_rounded,
+      'label': '7-Seaters',
+      'icon': Icons.groups_outlined,
     },
     {
       'id': 'sedan',
-      'label': 'Premium Sedans',
-      'icon': Icons.directions_car_rounded,
+      'label': 'Sedans',
+      'icon': Icons.directions_car_outlined,
     },
     {
       'id': 'economy',
-      'label': 'City Hatchbacks',
-      'icon': Icons.commute_rounded,
+      'label': 'Hatchbacks',
+      'icon': Icons.commute_outlined,
     },
   ];
 
@@ -49,7 +49,7 @@ class CategorySelector extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return SizedBox(
-      height: 44,
+      height: 40,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: categories.length,
@@ -62,56 +62,39 @@ class CategorySelector extends StatelessWidget {
 
           return InkWell(
             onTap: () => onSelectCategory(cat['id'] as String),
-            borderRadius: BorderRadius.circular(14),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            borderRadius: BorderRadius.circular(10),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
               decoration: BoxDecoration(
-                gradient: isSelected
-                    ? const LinearGradient(
-                        colors: [Color(0xFF0066FF), Color(0xFF0052CC)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      )
-                    : null,
                 color: isSelected
-                    ? null
+                    ? AppColors.primary
                     : (isDark
-                        ? AppColors.surfaceElevated
-                        : AppColors.lightSurfaceElevated),
-                borderRadius: BorderRadius.circular(14),
+                        ? const Color(0xFF101620)
+                        : Colors.white),
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: isSelected
-                      ? const Color(0xFF3385FF)
-                      : (isDark ? AppColors.border : AppColors.lightBorder),
-                  width: isSelected ? 1.5 : 1,
+                      ? AppColors.primary
+                      : (isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0)),
+                  width: 1,
                 ),
-                boxShadow: isSelected
-                    ? [
-                        BoxShadow(
-                          color: const Color(0xFF0066FF).withValues(alpha: 0.35),
-                          blurRadius: 10,
-                          offset: const Offset(0, 3),
-                        ),
-                      ]
-                    : null,
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
                     icon,
-                    size: 16,
+                    size: 15,
                     color: isSelected
                         ? Colors.white
-                        : (isDark ? AppColors.primaryLight : AppColors.primary),
+                        : (isDark ? const Color(0xFF94A3B8) : const Color(0xFF475569)),
                   ),
                   const SizedBox(width: 6),
                   Text(
                     cat['label'] as String,
                     style: TextStyle(
                       fontSize: 12.5,
-                      fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                       color: isSelected
                           ? Colors.white
                           : (isDark

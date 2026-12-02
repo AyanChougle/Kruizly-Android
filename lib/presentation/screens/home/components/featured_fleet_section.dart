@@ -146,14 +146,16 @@ class FeaturedFleetSection extends ConsumerWidget {
           builder: (context, constraints) {
             final isTablet = constraints.maxWidth >= 600;
             if (isTablet) {
+              final colWidth = (constraints.maxWidth - 14) / 2;
+              final imgH = (colWidth / 1.88).clamp(135.0, 210.0);
               return GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   crossAxisSpacing: 14,
                   mainAxisSpacing: 14,
-                  childAspectRatio: 0.82,
+                  mainAxisExtent: imgH + 216,
                 ),
                 itemCount: displayVehicles.length,
                 itemBuilder: (context, idx) {

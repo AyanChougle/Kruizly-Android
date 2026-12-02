@@ -18,7 +18,7 @@ class GlassCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(16),
     this.margin,
-    this.borderRadius = 20,
+    this.borderRadius = 16,
     this.backgroundColor,
     this.borderColor,
     this.accentColor,
@@ -34,73 +34,41 @@ class GlassCard extends StatelessWidget {
     );
 
     final effectiveAccent = accentColor ?? AppColors.primary;
+    final surfaceColor = backgroundColor ??
+        (isDark ? const Color(0xFF101620) : Colors.white);
 
     Widget content = Container(
       padding: padding ?? EdgeInsets.zero,
       decoration: BoxDecoration(
-        color:
-            backgroundColor ??
-            (isDark
-                ? Colors.black.withValues(alpha: 0.86)
-                : Colors.white.withValues(alpha: 0.95)),
+        color: surfaceColor,
         borderRadius: BorderRadius.circular(borderRadius),
-        // A dark, opaque gradient keeps text legible over the ambient video.
-        gradient: isDark
-            ? LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  const Color(0xFF0E1A28).withValues(alpha: 0.82),
-                  const Color(0xFF0B121C).withValues(alpha: 0.86),
-                  Colors.black.withValues(alpha: 0.90),
-                ],
-                stops: const [0.0, 0.45, 1.0],
-              )
-            : null,
         border: Border.all(
-          color:
-              borderColor ??
-              (isDark
-                  ? effectiveAccent.withValues(alpha: 0.22)
-                  : const Color(0xFFE2E8F0)),
-          width: 0.8,
+          color: borderColor ??
+              (isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0)),
+          width: 1,
         ),
-        boxShadow: [
-          // Ambient liquid colored glow
-          BoxShadow(
-            color: isDark
-                ? effectiveAccent.withValues(alpha: 0.10)
-                : const Color(0x120F172A),
-            blurRadius: 18,
-            spreadRadius: -2,
-            offset: const Offset(0, 4),
-          ),
-          BoxShadow(
-            color: isDark
-                ? Colors.black.withValues(alpha: 0.35)
-                : const Color(0x060F172A),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        boxShadow: isDark
+            ? null
+            : const [
+                BoxShadow(
+                  color: Color(0x0A0F172A),
+                  blurRadius: 10,
+                  offset: Offset(0, 2),
+                ),
+              ],
       ),
       child: child,
     );
 
-    if (blur > 0) {
-      content = ClipRRect(
-        borderRadius: BorderRadius.circular(borderRadius),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-          child: content,
-        ),
-      );
-    } else {
-      content = ClipRRect(
-        borderRadius: BorderRadius.circular(borderRadius),
-        child: content,
-      );
-    }
+    content = ClipRRect(
+      borderRadius: BorderRadius.circular(borderRadius),
+      child: blur > 0
+          ? BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+              child: content,
+            )
+          : content,
+    );
 
     if (margin != null) {
       content = Padding(padding: margin!, child: content);
@@ -113,8 +81,8 @@ class GlassCard extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(borderRadius),
-          splashColor: effectiveAccent.withValues(alpha: 0.15),
-          highlightColor: Colors.white.withValues(alpha: 0.04),
+          splashColor: effectiveAccent.withValues(alpha: 0.12),
+          highlightColor: effectiveAccent.withValues(alpha: 0.05),
           child: content,
         ),
       );

@@ -58,8 +58,11 @@ class TripsNotifier extends StateNotifier<TripsState> {
     fetchTrips();
   }
 
-  Future<void> fetchTrips() async {
-    state = state.copyWith(isLoading: true, clearError: true);
+  Future<void> fetchTrips({bool silent = false}) async {
+    final shouldShowLoader = !silent && state.bookings.isEmpty;
+    if (shouldShowLoader) {
+      state = state.copyWith(isLoading: true, clearError: true);
+    }
     try {
       final repo = _ref.read(bookingRepositoryProvider);
       final list = await repo.getMyBookings();

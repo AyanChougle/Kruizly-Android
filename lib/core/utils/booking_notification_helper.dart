@@ -50,7 +50,7 @@ class BookingNotificationHelper {
     final customerName = booking.userName.isNotEmpty ? booking.userName : 'Valued Client';
     final vehicle = '${booking.vehicleName} (${booking.vehicleReg.isNotEmpty ? booking.vehicleReg : booking.vehicleCategory.toUpperCase()})';
 
-    return '''🚗 *KRUIZLY SELF-DRIVE CAR RENTALS*
+    return '''🚗 *KRUZLY SELF-DRIVE CAR RENTALS*
 *BOOKING CONFIRMATION & APPROVAL NOTICE*
 
 Dear $customerName,
@@ -75,7 +75,7 @@ ${booking.securityDeposit > 0 ? '• Security Deposit (Refundable): ₹${booking
 • Original Driving License
 • Original Aadhaar Card / Govt ID Proof
 
-Thank you for choosing Kruizly! Have a safe and comfortable drive.
+Thank you for choosing Kruzly! Have a safe and comfortable drive.
 
 📞 *Customer Support:* +91 98920 19999 / +91 91671 64547
 🌐 *Website:* https://kruizly.com''';
@@ -104,7 +104,7 @@ Thank you for choosing Kruizly! Have a safe and comfortable drive.
   /// Sends the confirmation message directly to the client via Email
   static Future<bool> sendEmailConfirmation(BookingModel booking) async {
     final bId = booking.bookingNumber.isNotEmpty ? booking.bookingNumber : booking.bookingId;
-    final subject = Uri.encodeComponent('Booking Confirmation #$bId Approved - Kruizly Self-Drive');
+    final subject = Uri.encodeComponent('Booking Confirmation #$bId Approved - Kruzly Self-Drive');
     final message = generateApprovalConfirmationMessage(booking);
     final body = Uri.encodeComponent(message);
     final email = booking.userEmail.trim();

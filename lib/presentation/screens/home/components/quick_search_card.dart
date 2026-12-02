@@ -182,41 +182,32 @@ class _QuickSearchCardState extends State<QuickSearchCard> {
           ),
           const SizedBox(height: 10),
 
-          // Duration summary pill
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: isDark
-                  ? const Color(0xFF0F172A)
-                  : const Color(0xFFF1F5F9),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFCBD5E1),
-              ),
-            ),
+          // Duration summary row (plain text, no nested pill box)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2),
             child: Row(
               children: [
-                const Icon(
-                  Icons.timelapse_rounded,
+                Icon(
+                  Icons.schedule_rounded,
                   size: 14,
-                  color: AppColors.primaryLight,
+                  color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  'Trip Duration: $_durationText',
+                  'Duration: $_durationText',
                   style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
                     color: isDark ? Colors.white70 : const Color(0xFF334155),
                   ),
                 ),
                 const Spacer(),
-                const Text(
-                  'Min. 24h Enforced',
+                Text(
+                  '24h min.',
                   style: TextStyle(
-                    fontSize: 9.5,
-                    fontWeight: FontWeight.w800,
-                    color: Color(0xFF06D6A0),
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                   ),
                 ),
               ],
@@ -226,10 +217,10 @@ class _QuickSearchCardState extends State<QuickSearchCard> {
 
           // Hub selector dropdown
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
             decoration: BoxDecoration(
               color: isDark ? AppColors.surfaceElevated : AppColors.lightSurfaceElevated,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: isDark ? AppColors.border : AppColors.lightBorder,
               ),
@@ -237,8 +228,8 @@ class _QuickSearchCardState extends State<QuickSearchCard> {
             child: Row(
               children: [
                 const Icon(
-                  Icons.storefront_rounded,
-                  color: AppColors.primaryLight,
+                  Icons.location_on_outlined,
+                  color: AppColors.primary,
                   size: 18,
                 ),
                 const SizedBox(width: 8),
@@ -247,11 +238,11 @@ class _QuickSearchCardState extends State<QuickSearchCard> {
                     child: DropdownButton<String>(
                       value: _selectedHub,
                       isExpanded: true,
-                      dropdownColor: isDark ? const Color(0xFF0F172A) : Colors.white,
+                      dropdownColor: isDark ? const Color(0xFF101620) : Colors.white,
                       style: TextStyle(
                         fontSize: 12.5,
                         color: isDark ? AppColors.textPrimary : AppColors.lightTextPrimary,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                       ),
                       icon: Icon(
                         Icons.keyboard_arrow_down_rounded,
@@ -285,41 +276,26 @@ class _QuickSearchCardState extends State<QuickSearchCard> {
           const SizedBox(height: 14),
 
           // Find Cars Button
-          GestureDetector(
-            onTap: () => widget.onSearch(_pickupDate, _dropDate, _selectedHub),
-            child: Container(
-              height: 48,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF0066FF), Color(0xFF0052CC), Color(0xFF003D99)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+          SizedBox(
+            height: 46,
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: () => widget.onSearch(_pickupDate, _dropDate, _selectedHub),
+              icon: const Icon(Icons.search_rounded, size: 19),
+              label: const Text(
+                'Search Available Cars',
+                style: TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
                 ),
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF0066FF).withValues(alpha: 0.35),
-                    blurRadius: 16,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
               ),
-              child: const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.search_rounded, color: Colors.white, size: 20),
-                  SizedBox(width: 8),
-                  Text(
-                    'Search Available Cars (Lock for ₹500)',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 0.3,
-                    ),
-                  ),
-                ],
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: Colors.white,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
           ),

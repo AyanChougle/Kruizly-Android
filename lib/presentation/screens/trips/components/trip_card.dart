@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/booking_notification_helper.dart';
 import '../../../../data/models/booking_model.dart';
@@ -47,19 +48,58 @@ class TripCard extends StatelessWidget {
               StatusBadge(status: booking.status),
             ],
           ),
-          const SizedBox(height: 10),
-          Text(
-            booking.vehicleName,
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-              color: context.themeTextPrimary,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            '${booking.vehicleCategory.toUpperCase()} • Reg: ${booking.vehicleReg}',
-            style: TextStyle(fontSize: 12, color: context.themeTextSecondary),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Container(
+                  width: 88,
+                  height: 47,
+                  color: const Color(0xFFF3F5F8),
+                  child: Image.asset(
+                    AppAssets.getFleetImage(booking.vehicleName),
+                    width: 88,
+                    height: 47,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => Image.asset(
+                      AppAssets.carPlaceholder,
+                      width: 88,
+                      height: 47,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      booking.vehicleName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: context.themeTextPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      '${booking.vehicleCategory.toUpperCase()} • Reg: ${booking.vehicleReg}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: context.themeTextSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),

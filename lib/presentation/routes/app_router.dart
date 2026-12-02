@@ -6,16 +6,14 @@ import '../screens/auth/sign_in_screen.dart';
 import '../screens/auth/sign_up_screen.dart';
 import '../screens/booking/booking_config_screen.dart';
 import '../screens/checkout/checkout_screen.dart';
+import '../screens/contact/contact_screen.dart';
 import '../screens/fleet/fleet_catalog_screen.dart';
 import '../screens/fleet/vehicle_detail_screen.dart';
 import '../screens/home/home_screen.dart';
-import '../screens/partner/host_car_screen.dart';
-import '../screens/contact/contact_screen.dart';
 import '../screens/profile/kyc_verification_screen.dart';
 import '../screens/profile/profile_screen.dart';
 import '../screens/shell/main_shell.dart';
 import '../screens/splash_screen.dart';
-import '../screens/staff/staff_dashboard_screen.dart';
 import '../screens/trips/invoice_viewer_screen.dart';
 import '../screens/trips/my_trips_screen.dart';
 import '../screens/trips/trip_detail_screen.dart';
@@ -23,13 +21,12 @@ import '../screens/trips/trip_detail_screen.dart';
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _homeNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'homeNav');
 final _fleetNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'fleetNav');
-final _hostNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'hostNav');
 final _tripsNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'tripsNav');
 final _profileNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'profileNav',
 );
 
-/// Butter-smooth, GPU-accelerated iOS/Cupertino style slide & parallax page transition
+/// Snappy page transition for pushed screens
 CustomTransitionPage<void> _buildTransitionPage({
   required GoRouterState state,
   required Widget child,
@@ -37,37 +34,22 @@ CustomTransitionPage<void> _buildTransitionPage({
   return CustomTransitionPage<void>(
     key: state.pageKey,
     child: child,
-    transitionDuration: const Duration(milliseconds: 320),
-    reverseTransitionDuration: const Duration(milliseconds: 280),
+    transitionDuration: const Duration(milliseconds: 200),
+    reverseTransitionDuration: const Duration(milliseconds: 180),
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      final forwardCurved = CurvedAnimation(
+      final curved = CurvedAnimation(
         parent: animation,
         curve: Curves.easeOutCubic,
         reverseCurve: Curves.easeInCubic,
       );
-      final secondaryCurved = CurvedAnimation(
-        parent: secondaryAnimation,
-        curve: Curves.easeOutCubic,
-        reverseCurve: Curves.easeInCubic,
-      );
-
       return SlideTransition(
         position: Tween<Offset>(
-          begin: Offset.zero,
-          end: const Offset(-0.20, 0),
-        ).animate(secondaryCurved),
+          begin: const Offset(0.08, 0),
+          end: Offset.zero,
+        ).animate(curved),
         child: FadeTransition(
-          opacity: Tween<double>(
-            begin: 1.0,
-            end: 0.85,
-          ).animate(secondaryCurved),
-          child: SlideTransition(
-            position: Tween<Offset>(
-              begin: const Offset(1.0, 0),
-              end: Offset.zero,
-            ).animate(forwardCurved),
-            child: child,
-          ),
+          opacity: curved,
+          child: child,
         ),
       );
     },
@@ -112,15 +94,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/fleet',
                 builder: (context, state) => const FleetCatalogScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            navigatorKey: _hostNavigatorKey,
-            routes: [
-              GoRoute(
-                path: '/host',
-                builder: (context, state) => const HostCarScreen(),
               ),
             ],
           ),
@@ -204,22 +177,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           child: const KycVerificationScreen(),
         ),
       ),
-      GoRoute(path: '/host-car', redirect: (context, state) => '/host'),
-      GoRoute(path: '/admin', redirect: (context, state) => '/staff-portal'),
-      GoRoute(path: '/staff', redirect: (context, state) => '/staff-portal'),
       GoRoute(
         path: '/contact',
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) =>
             _buildTransitionPage(state: state, child: const ContactScreen()),
-      ),
-      GoRoute(
-        path: '/staff-portal',
-        parentNavigatorKey: _rootNavigatorKey,
-        pageBuilder: (context, state) => _buildTransitionPage(
-          state: state,
-          child: const StaffDashboardScreen(),
-        ),
       ),
     ],
   );

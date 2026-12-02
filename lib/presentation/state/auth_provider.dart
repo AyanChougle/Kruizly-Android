@@ -2,6 +2,8 @@ import '''package:firebase_auth/firebase_auth.dart''';
 import '''package:flutter_riverpod/flutter_riverpod.dart''';
 import '''../../data/models/user_model.dart''';
 import '''app_providers.dart''';
+import '''profile_provider.dart''';
+import '''trips_provider.dart''';
 
 final firebaseUserStreamProvider = StreamProvider<User?>((ref) {
   return ref.watch(authRepositoryProvider).authStateChanges;
@@ -56,15 +58,14 @@ class AuthNotifier extends StateNotifier<AuthState> {
         } catch (_) {
           final u = authRepo.currentUser!;
           final email = u.email ?? '';
-          final isAdmin = UserModel.adminEmails.contains(email.toLowerCase().trim());
           state = AuthState(
             user: UserModel(
               id: 0,
               firebaseUid: u.uid,
               email: email,
-              name: u.displayName ?? 'Kruizly Member',
+              name: u.displayName ?? 'Kruzly Member',
               phone: u.phoneNumber,
-              role: isAdmin ? 'admin' : 'customer',
+              role: 'customer',
             ),
           );
           return;
@@ -74,11 +75,17 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = const AuthState(user: null);
   }
 
+  void _refreshCustomerSessionData() {
+    _ref.invalidate(tripsProvider);
+    _ref.invalidate(profileProvider);
+  }
+
   Future<bool> signInWithEmailPassword(String email, String password) async {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
       final user = await _ref.read(authRepositoryProvider).signInWithEmailPassword(email, password);
       state = AuthState(user: user);
+      _refreshCustomerSessionData();
       return true;
     } catch (e) {
       state = state.copyWith(isLoading: false, errorMessage: e.toString());
@@ -101,6 +108,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
             phone,
           );
       state = AuthState(user: user);
+      _refreshCustomerSessionData();
       return true;
     } catch (e) {
       state = state.copyWith(isLoading: false, errorMessage: e.toString());
@@ -113,6 +121,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
     try {
       final user = await _ref.read(authRepositoryProvider).signInWithGoogle();
       state = AuthState(user: user);
+      _refreshCustomerSessionData();
       return true;
     } catch (e) {
       state = state.copyWith(isLoading: false, errorMessage: e.toString());
@@ -134,6 +143,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   Future<void> signOut() async {
     await _ref.read(authRepositoryProvider).signOut();
     state = const AuthState(user: null);
+    _refreshCustomerSessionData();
   }
 }
 
